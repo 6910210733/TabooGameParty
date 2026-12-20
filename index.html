@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TABOO TABOO PARTY</title>
+  <title>TABOO : คำปริศนาบนหน้าผาก (P2P ไม่ใช้ Database)</title>
 
   <!-- Google Fonts: Kanit & Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,11 +41,9 @@
       --ink: #1e1b2e;
       --cream: #fffaf2;
       --berry: #ff4d6d;
-      --berry-dark: #d6284a;
       --sun: #ffbe0b;
       --mint: #06d6a0;
       --sky: #3a86ff;
-      --violet: #8338ec;
     }
 
     * {
@@ -70,13 +68,8 @@
       background-attachment: fixed;
     }
 
-    .font-display {
-      font-family: 'Kanit', 'Prompt', system-ui, sans-serif;
-    }
-
-    .hidden-view {
-      display: none !important;
-    }
+    .font-display { font-family: 'Kanit', 'Prompt', system-ui, sans-serif; }
+    .hidden-view { display: none !important; }
 
     /* Bold comic offset-shadow cards */
     .comic-card {
@@ -85,7 +78,6 @@
       border-radius: 1.5rem;
       box-shadow: 0 6px 0 var(--ink);
     }
-
     .comic-card-sm {
       background: #ffffff;
       border: 2.5px solid var(--ink);
@@ -115,7 +107,6 @@
     .btn-sun:hover:not(:disabled) { background: #f4b200; }
     .btn-mint { background: #06d6a0; color: var(--ink); }
     .btn-mint:hover:not(:disabled) { background: #05c290; }
-    .btn-sky { background: #3a86ff; color: #fff; }
     .btn-white { background: #ffffff; color: var(--ink); }
     .btn-white:hover:not(:disabled) { background: #fff5e6; }
 
@@ -143,21 +134,50 @@
       transform: translateY(-2px);
     }
 
-    /* Avatar Animations */
+    /* Animations */
     @keyframes bobIdle {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
     }
-    .avatar-bob {
-      animation: bobIdle 2.8s ease-in-out infinite;
-    }
+    .avatar-bob { animation: bobIdle 2.8s ease-in-out infinite; }
 
     @keyframes haloPulse {
       0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 190, 11, 0.85)); }
       50% { filter: drop-shadow(0 0 18px rgba(255, 190, 11, 1)); }
     }
-    .avatar-winner-halo {
-      animation: haloPulse 1.6s ease-in-out infinite;
+    .avatar-winner-halo { animation: haloPulse 1.6s ease-in-out infinite; }
+
+    @keyframes spotlightPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 190, 11, 0.75), 0 6px 0 var(--ink);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(255, 190, 11, 0), 0 8px 0 var(--ink);
+        transform: scale(1.01);
+      }
+    }
+    .final-spotlight-card {
+      background: linear-gradient(135deg, #fff9d6 0%, #ffe699 50%, #fffdf2 100%);
+      border: 3.5px solid var(--ink);
+      border-radius: 1.5rem;
+      animation: spotlightPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes qFloat {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+    .q-badge-float { animation: qFloat 1.5s ease-in-out infinite; }
+
+    @keyframes confirmPulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.03); filter: brightness(1.12); }
+    }
+    .btn-confirm-pulse {
+      background: #e11d48 !important;
+      color: #fff !important;
+      animation: confirmPulse 0.65s ease-in-out infinite;
     }
 
     .avatar-ko-filter {
@@ -188,7 +208,6 @@
       font-size: 1.05rem;
     }
 
-    /* Timer urgent */
     @keyframes urgentBeat {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.08); }
@@ -198,16 +217,12 @@
       animation: urgentBeat 0.6s ease-in-out infinite;
     }
 
-    /* Screen transition */
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .screen-in {
-      animation: fadeSlide 0.22s ease;
-    }
+    .screen-in { animation: fadeSlide 0.22s ease; }
 
-    /* Confetti */
     @keyframes confettiFall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
       100% { transform: translateY(106vh) rotate(720deg); opacity: 0; }
@@ -224,7 +239,6 @@
       animation: confettiFall linear forwards;
     }
 
-    /* Word card typography */
     .word-box {
       min-height: 88px;
       display: flex;
@@ -245,26 +259,18 @@
       font-size: clamp(1.22rem, 3vw, 1.85rem);
     }
 
-    /* Player cards grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
     @media (min-width: 768px) {
-      .cards-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     }
     @media (min-width: 1080px) {
-      .cards-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-      }
+      .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     }
 
-    /* Range input styling */
     input[type="range"].comic-range {
       accent-color: #ff4d6d;
       height: 8px;
@@ -273,10 +279,7 @@
   </style>
 </head>
 <body class="antialiased">
-  <!-- Confetti Layer -->
   <div id="confettiLayer" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
-
-  <!-- Toast Stack -->
   <div id="toastStack" class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex w-full max-w-sm -translate-x-1/2 flex-col items-center gap-2 px-4"></div>
 
   <!-- Top Navigation Header -->
@@ -310,7 +313,7 @@
   </header>
 
   <main class="mx-auto w-full max-w-6xl px-3 sm:px-5 py-4 sm:py-6 pb-20">
-    <!-- Inline Error Alert Banner -->
+    <!-- Inline Error Banner -->
     <div id="errorBanner" class="hidden-view mb-4 flex items-start justify-between gap-3 comic-card-sm bg-rose-50 border-rose-600 px-4 py-3 text-sm font-bold text-rose-800">
       <span id="errorBannerText" class="leading-relaxed"></span>
       <button id="btnCloseError" type="button" class="text-xl font-black leading-none text-rose-500 hover:text-rose-900">&times;</button>
@@ -320,13 +323,11 @@
          SCREEN 1: HOME
          ===================================================================== -->
     <section id="screenHome" class="screen-in mx-auto max-w-2xl space-y-5">
-      <!-- Playful Logo Hero with Cartoon Forehead Card Illustration -->
       <div class="text-center space-y-2 pt-1">
         <div class="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sun px-3.5 py-1 text-xs font-extrabold text-ink shadow-[0_3px_0_#1e1b2e]">
           <span id="heroIconBolt"></span> P2P ไม่ใช้ Database • เล่นฟรีทันที
         </div>
         <div class="flex items-center justify-center gap-3 pt-1">
-          <!-- Cute mini forehead-card cartoon badge -->
           <div class="hidden sm:block w-16 h-16 shrink-0" id="heroMascot"></div>
           <div class="text-center sm:text-left">
             <h1 class="font-display text-4xl sm:text-5xl font-black tracking-tight text-ink leading-none">
@@ -339,7 +340,7 @@
         </div>
       </div>
 
-      <!-- Profile + Live Cartoon Avatar Preview Card -->
+      <!-- Profile + Cartoon Avatar Picker -->
       <div class="comic-card p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row items-center gap-4">
           <div class="relative shrink-0">
@@ -364,7 +365,6 @@
           </div>
         </div>
 
-        <!-- 12 Cartoon Character Picker Grid -->
         <div id="avatarPickerGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 pt-1"></div>
       </div>
 
@@ -413,8 +413,9 @@
       <!-- Rules Strip -->
       <div class="comic-card-sm bg-[#fff9e8] p-4 text-xs sm:text-sm font-medium text-ink/90 space-y-1.5 leading-relaxed">
         <div class="font-display font-extrabold text-sm text-ink">กติกาการให้คะแนน (อัปเดตอัตโนมัติตามจำนวนคน)</div>
-        <div>• <strong>น้อยกว่า 5 คน (2–4 คน)</strong> — โหมดปกติ: <strong>ผู้ชนะคนสุดท้ายได้ +2 คะแนน</strong> (ไม่มีคะแนน Top 3)</div>
-        <div>• <strong>5 คนขึ้นไป</strong> — โหมดเอาตัวรอด: เหลือ <strong>Top 3 ได้คนละ +1</strong> และ <strong>ผู้ชนะได้เพิ่ม +2 (รวม +3)</strong></div>
+        <div>• <strong>น้อยกว่า 5 คน (2–4 คน)</strong> — โหมดปกติ: ผู้ชนะทายคำผิดได้ <strong>+2</strong>, ทายคำถูกได้ <strong>+3 (+2 ชนะ +1 ทายถูก)</strong></div>
+        <div>• <strong>5 คนขึ้นไป</strong> — โหมดเอาตัวรอด: เหลือ <strong>Top 3 ได้คนละ +1</strong>, ผู้ชนะทายคำผิดได้ <strong>+3</strong>, ทายคำถูกได้ <strong>+4</strong></div>
+        <div>• <strong>เมื่อคัดออกแล้วจะไม่สามารถชุบชีวิตได้</strong> (กดคัดออก 2 ครั้งเพื่อยืนยัน)</div>
       </div>
     </section>
 
@@ -422,7 +423,6 @@
          SCREEN 2: LOBBY
          ===================================================================== -->
     <section id="screenLobby" class="hidden-view screen-in space-y-4">
-      <!-- Room Code Showcase -->
       <div class="comic-card p-5 text-center space-y-3 bg-gradient-to-b from-white to-[#fff6dc]">
         <div class="font-display text-xs font-extrabold uppercase tracking-widest text-berry">
           รหัสห้องเชิญเพื่อน
@@ -436,10 +436,8 @@
         </div>
       </div>
 
-      <!-- Dynamic Live Scoring Mode Banner -->
       <div id="lobbyScoringBanner" class="comic-card-sm px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold"></div>
 
-      <!-- Player Roster -->
       <div class="comic-card p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-display text-lg font-black text-ink">
@@ -464,7 +462,6 @@
           <span id="lobbyRoleBadge" class="rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-xs font-extrabold text-ink"></span>
         </div>
 
-        <!-- Timer Setting -->
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-sm font-bold text-ink inline-flex items-center gap-1.5" id="lobbyTimerLabel"></span>
@@ -482,7 +479,6 @@
           </div>
         </div>
 
-        <!-- Show Category Toggle -->
         <div class="flex items-center justify-between rounded-2xl border-2 border-ink/15 bg-slate-50 px-4 py-2.5">
           <span class="text-sm font-bold text-ink">แสดงชื่อหมวดคำศัพท์ระหว่างเล่น</span>
           <label class="relative inline-flex cursor-pointer items-center">
@@ -491,7 +487,6 @@
           </label>
         </div>
 
-        <!-- Category Pool -->
         <div id="hostCategoryPanel" class="space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-bold text-ink">เลือกหมวดคำศัพท์ที่จะสุ่ม</span>
@@ -501,7 +496,6 @@
         </div>
       </div>
 
-      <!-- Actions -->
       <div class="space-y-2.5">
         <button id="btnStartGame" type="button" class="btn-pop btn-mint hidden-view w-full rounded-2xl px-6 py-4 font-display text-xl font-black">
           เริ่มเกมเลย (5 รอบ)
@@ -516,10 +510,9 @@
     </section>
 
     <!-- =====================================================================
-         SCREEN 3: ACTIVE GAME
+         SCREEN 3: ACTIVE GAME & FINAL GUESS SPOTLIGHT
          ===================================================================== -->
     <section id="screenGame" class="hidden-view screen-in space-y-3.5">
-      <!-- Sticky Compact HUD -->
       <div class="sticky top-[62px] z-20 comic-card-sm p-3 bg-[#fffdf8] space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -543,7 +536,6 @@
           <span id="gameAliveText" class="font-extrabold text-ink">รอดชีวิต: 0 / 0</span>
         </div>
 
-        <!-- Host Controls -->
         <div id="hostControlsRow" class="hidden-view flex flex-wrap items-center justify-end gap-1.5 border-t-2 border-ink/10 pt-2">
           <button id="btnPauseGame" type="button" class="btn-pop btn-white rounded-xl px-3 py-1.5 text-xs font-extrabold">พักเวลา</button>
           <button id="btnPlus30" type="button" class="btn-pop btn-sun rounded-xl px-3 py-1.5 text-xs font-extrabold">+30 วิ</button>
@@ -551,14 +543,57 @@
         </div>
       </div>
 
-      <!-- Time's Up Banner -->
       <div id="timesUpAlert" class="hidden-view comic-card-sm bg-berry text-white px-4 py-2.5 text-center font-display text-sm sm:text-base font-black animate-pulse">
         หมดเวลาแล้ว! Host กดคัดออกผู้เล่นต่อ หรือกด "จบรอบทันที"
       </div>
 
-      <!-- Top 3 Locked Alert (ONLY in 5+ player mode) -->
       <div id="top3LockAlert" class="hidden-view comic-card-sm bg-sun px-4 py-2.5 text-center font-display text-sm font-black text-ink">
-        ล็อก 3 คนสุดท้ายแล้ว! ทั้ง 3 คนได้ +1 คะแนน — ผู้ชนะรับเพิ่มอีก +2 (รวม +3)
+        ล็อก 3 คนสุดท้ายแล้ว! ทั้ง 3 คนได้ +1 คะแนน — เหลือคนสุดท้ายเข้าสู่ช่วงทายคำ!
+      </div>
+
+      <!-- FINAL GUESS SPOTLIGHT CARD (when aliveCount === 1) -->
+      <div id="finalGuessCard" class="hidden-view final-spotlight-card p-4 sm:p-6 text-center space-y-4">
+        <div class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-ink px-3.5 py-1 text-xs font-extrabold text-sun uppercase tracking-wider">
+          ช่วงทายคำสุดท้าย! (FINAL GUESS)
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="relative shrink-0">
+            <div id="finalGuessAvatar" class="h-24 w-24 sm:h-28 sm:w-28"></div>
+            <div class="q-badge-float absolute -top-2 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-ink bg-berry font-display text-2xl font-black text-white shadow-[0_3px_0_#1e1b2e]">
+              ?
+            </div>
+          </div>
+          <div class="space-y-1 text-center sm:text-left">
+            <div id="finalGuessName" class="font-display text-2xl sm:text-3xl font-black text-ink leading-tight"></div>
+            <div id="finalGuessSub" class="text-xs sm:text-sm font-bold text-ink/80"></div>
+          </div>
+        </div>
+
+        <!-- Host Decision Buttons -->
+        <div id="finalGuessHostBtns" class="hidden-view grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button
+            id="btnJudgeWrong"
+            type="button"
+            class="btn-pop btn-berry rounded-2xl px-4 py-4 font-display font-black text-center space-y-0.5"
+          >
+            <div class="text-xl sm:text-2xl">ทายคำผิด</div>
+            <div id="judgeWrongSub" class="text-xs font-bold opacity-95">ได้ +2 คะแนน</div>
+          </button>
+
+          <button
+            id="btnJudgeCorrect"
+            type="button"
+            class="btn-pop btn-mint rounded-2xl px-4 py-4 font-display font-black text-center space-y-0.5"
+          >
+            <div class="text-xl sm:text-2xl">ทายคำถูก</div>
+            <div id="judgeCorrectSub" class="text-xs font-bold text-ink">ได้ +3 คะแนน (+2 ชนะ +1 ทายถูก)</div>
+          </button>
+        </div>
+
+        <div id="finalGuessGuestWait" class="hidden-view rounded-2xl border-2 border-dashed border-ink bg-white/85 px-4 py-3 font-display text-sm sm:text-base font-extrabold text-ink animate-pulse">
+          เหลือผู้รอดชีวิตคนสุดท้าย! รอ Host ตัดสินว่าทายคำถูกหรือผิด...
+        </div>
       </div>
 
       <!-- Forehead Cards Grid -->
@@ -582,7 +617,6 @@
       </div>
 
       <div class="space-y-2.5">
-        <button id="btnUndoLastElim" type="button" class="hidden-view btn-pop btn-white w-full rounded-2xl px-4 py-3 text-sm font-extrabold inline-flex items-center justify-center gap-2"></button>
         <button id="btnNextRound" type="button" class="hidden-view btn-pop btn-mint w-full rounded-2xl px-6 py-4 font-display text-xl font-black"></button>
         <div id="guestSumWait" class="hidden-view comic-card-sm bg-sun/35 px-4 py-3.5 text-center font-display text-base font-extrabold text-ink animate-pulse">
           รอ Host กดไปรอบถัดไป...
@@ -601,10 +635,8 @@
         <div id="finalChampScore" class="font-display text-base font-extrabold text-berry"></div>
       </div>
 
-      <!-- Top 3 Podium -->
       <div id="podiumGrid" class="grid grid-cols-3 gap-2.5 items-end max-w-lg mx-auto pt-2"></div>
 
-      <!-- Full 5-Round Scorecard Table -->
       <div class="comic-card p-4 sm:p-5 space-y-3">
         <h3 class="font-display text-lg font-black text-ink">ตารางคะแนนรวมทั้ง 5 รอบ</h3>
         <div class="overflow-x-auto">
@@ -636,9 +668,7 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       MODAL: CHANGE AVATAR IN LOBBY
-       ===================================================================== -->
+  <!-- MODAL: CHANGE AVATAR -->
   <div id="modalAvatar" class="hidden-view fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
     <div class="comic-card w-full max-w-lg p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -649,9 +679,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL: SCOREBOARD DRAWER
-       ===================================================================== -->
+  <!-- MODAL: SCOREBOARD -->
   <div id="modalScores" class="hidden-view fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
     <div class="comic-card w-full max-w-md p-5 space-y-3">
       <div class="flex items-center justify-between">
@@ -662,9 +690,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL: CUSTOM CATEGORIES & WORDS
-       ===================================================================== -->
+  <!-- MODAL: CUSTOM CATEGORIES -->
   <div id="modalCats" class="hidden-view fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
     <div class="comic-card w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -685,9 +711,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL: END ROUND EARLY CONFIRM
-       ===================================================================== -->
+  <!-- MODAL: END ROUND EARLY -->
   <div id="modalEndEarly" class="hidden-view fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
     <div class="comic-card w-full max-w-sm p-5 space-y-4">
       <h3 class="font-display text-lg font-black text-ink">จบรอบนี้ทันทีใช่ไหม?</h3>
@@ -701,7 +725,7 @@
 
   <script>
     /* =========================================================================
-       1. INLINE SVG UI ICONS (Crisp comic icons, zero emoji reliance)
+       1. INLINE SVG UI ICONS
        ========================================================================= */
     const ICONS = {
       crown: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.2" stroke-linejoin="round"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/><path d="M5 20h14"/></svg>`,
@@ -713,14 +737,13 @@
       soundOff: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="#1e1b2e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="#e2e8f0"/><path d="M16 9l5 6M21 9l-5 6"/></svg>`,
       copy: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`,
       link: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1l1.3-1.3"/></svg>`,
-      undo: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h11a5 5 0 0 1 0 10H9"/><path d="M7 6l-4 4 4 4"/></svg>`,
       bolt: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`,
       list: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>`,
       xMark: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
     };
 
     /* =========================================================================
-       2. DEDICATED CARTOON CHARACTER SVG AVATAR RENDERER (12 + 5 Bot Variants)
+       2. CARTOON SVG AVATARS (12 Characters + 5 Bot Variants)
        ========================================================================= */
     const AVATAR_CATALOG = [
       { id: 'neko', name: 'แมวส้มจอมซน' },
@@ -752,259 +775,59 @@
       const eliminated = Boolean(options.eliminated);
       const winner = Boolean(options.winner);
       const cls = options.className || 'w-full h-full';
-
       const uid = id + '_' + Math.random().toString(36).slice(2, 6);
 
-      // Unique vibrant pastel-to-bright circular backdrops
       const bgMap = {
-        neko: ['#ffe3b3', '#ff9f43'],
-        shiba: ['#d8f0ff', '#56b4ff'],
-        bunny: ['#ffe0ef', '#ff85b3'],
-        frog: ['#dcffd6', '#56d16a'],
-        panda: ['#e5e7eb', '#94a3b8'],
-        fox: ['#ffdfcc', '#ff6f3c'],
-        bear: ['#f6e3c5', '#c88f5a'],
-        ghost: ['#ffe5f5', '#ff9bd2'],
-        dino: ['#d9ffec', '#2ec4b6'],
-        penguin: ['#ddeaff', '#4c7dff'],
-        chick: ['#fff7bf', '#ffc928'],
-        alien: ['#dcfff4', '#8e6cff'],
-        'bot-blue': ['#dbeafe', '#3b82f6'],
-        'bot-mint': ['#d1fae5', '#10b981'],
-        'bot-violet': ['#ede9fe', '#8b5cf6'],
-        'bot-amber': ['#fef3c7', '#f59e0b'],
+        neko: ['#ffe3b3', '#ff9f43'], shiba: ['#d8f0ff', '#56b4ff'],
+        bunny: ['#ffe0ef', '#ff85b3'], frog: ['#dcffd6', '#56d16a'],
+        panda: ['#e5e7eb', '#94a3b8'], fox: ['#ffdfcc', '#ff6f3c'],
+        bear: ['#f6e3c5', '#c88f5a'], ghost: ['#ffe5f5', '#ff9bd2'],
+        dino: ['#d9ffec', '#2ec4b6'], penguin: ['#ddeaff', '#4c7dff'],
+        chick: ['#fff7bf', '#ffc928'], alien: ['#dcfff4', '#8e6cff'],
+        'bot-blue': ['#dbeafe', '#3b82f6'], 'bot-mint': ['#d1fae5', '#10b981'],
+        'bot-violet': ['#ede9fe', '#8b5cf6'], 'bot-amber': ['#fef3c7', '#f59e0b'],
         'bot-rose': ['#ffe4e6', '#f43f5e'],
       };
       const [c1, c2] = bgMap[id] || bgMap.neko;
 
-      // Helper for glossy anime eyes or cartoon dizzy X-X eyes when eliminated
       const eyes = (lx = 39, rx = 61, y = 51, r = 5.4) => eliminated
-        ? `
-          <g stroke="#1e1b2e" stroke-width="3.2" stroke-linecap="round">
-            <path d="M${lx-4} ${y-4}l8 8M${lx+4} ${y-4}l-8 8"/>
-            <path d="M${rx-4} ${y-4}l8 8M${rx+4} ${y-4}l-8 8"/>
-          </g>
-        `
-        : `
-          <circle cx="${lx}" cy="${y}" r="${r}" fill="#1e1b2e"/>
-          <circle cx="${rx}" cy="${y}" r="${r}" fill="#1e1b2e"/>
-          <circle cx="${lx-1.8}" cy="${y-2}" r="2.1" fill="#fff"/>
-          <circle cx="${rx-1.8}" cy="${y-2}" r="2.1" fill="#fff"/>
-          <circle cx="${lx+1.6}" cy="${y+1.8}" r="1" fill="#fff"/>
-          <circle cx="${rx+1.6}" cy="${y+1.8}" r="1" fill="#fff"/>
-        `;
+        ? `<g stroke="#1e1b2e" stroke-width="3.2" stroke-linecap="round"><path d="M${lx-4} ${y-4}l8 8M${lx+4} ${y-4}l-8 8"/><path d="M${rx-4} ${y-4}l8 8M${rx+4} ${y-4}l-8 8"/></g>`
+        : `<circle cx="${lx}" cy="${y}" r="${r}" fill="#1e1b2e"/><circle cx="${rx}" cy="${y}" r="${r}" fill="#1e1b2e"/><circle cx="${lx-1.8}" cy="${y-2}" r="2.1" fill="#fff"/><circle cx="${rx-1.8}" cy="${y-2}" r="2.1" fill="#fff"/>`;
 
-      const cheeks = (y = 58) => `
-        <ellipse cx="29" cy="${y}" rx="5" ry="3.2" fill="#ff7aa2" opacity="0.68"/>
-        <ellipse cx="71" cy="${y}" rx="5" ry="3.2" fill="#ff7aa2" opacity="0.68"/>
-      `;
+      const cheeks = (y = 58) => `<ellipse cx="29" cy="${y}" rx="5" ry="3.2" fill="#ff7aa2" opacity="0.68"/><ellipse cx="71" cy="${y}" rx="5" ry="3.2" fill="#ff7aa2" opacity="0.68"/>`;
 
       let art = '';
-
       if (id === 'neko') {
-        art = `
-          <path d="M26 42L21 16l22 14M74 42l5-26-22 14" fill="#ff9642" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M28 36l-3-13 11 8M72 36l3-13-11 8" fill="#ffb8c6"/>
-          <ellipse cx="50" cy="54" rx="28" ry="25" fill="#ff9642" stroke="#1e1b2e" stroke-width="3.2"/>
-          <path d="M44 31v7M50 29v9M56 31v7" stroke="#d95f02" stroke-width="3" stroke-linecap="round"/>
-          <path d="M18 52h10M19 58l9-2M82 52H72M81 58l-9-2" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round"/>
-          ${cheeks(59)}
-          ${eyes(39, 61, 51)}
-          <path d="M47 56h6l-3 3.5z" fill="#ff5d73" stroke="#1e1b2e" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M44 62q3 3 6 0 3 3 6 0" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round"/>
-          <rect x="31" y="75" width="38" height="9" rx="4.5" fill="#ff3b5c" stroke="#1e1b2e" stroke-width="2.8"/>
-          <circle cx="50" cy="83" r="6" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.5"/>
-          <circle cx="50" cy="84" r="1.4" fill="#1e1b2e"/>
-        `;
+        art = `<path d="M26 42L21 16l22 14M74 42l5-26-22 14" fill="#ff9642" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/><path d="M28 36l-3-13 11 8M72 36l3-13-11 8" fill="#ffb8c6"/><ellipse cx="50" cy="54" rx="28" ry="25" fill="#ff9642" stroke="#1e1b2e" stroke-width="3.2"/><path d="M44 31v7M50 29v9M56 31v7" stroke="#d95f02" stroke-width="3" stroke-linecap="round"/>${cheeks(59)}${eyes(39,61,51)}<path d="M47 56h6l-3 3.5z" fill="#ff5d73"/><path d="M44 62q3 3 6 0 3 3 6 0" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round"/><rect x="31" y="75" width="38" height="9" rx="4.5" fill="#ff3b5c" stroke="#1e1b2e" stroke-width="2.8"/><circle cx="50" cy="83" r="6" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.5"/>`;
       } else if (id === 'shiba') {
-        art = `
-          <path d="M25 43L20 18l21 15M75 43l5-25-21 15" fill="#e69b3a" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M28 36l-3-11 10 7M72 36l3-11-10 7" fill="#ffe8c2"/>
-          <ellipse cx="50" cy="54" rx="28" ry="25" fill="#e69b3a" stroke="#1e1b2e" stroke-width="3.2"/>
-          <path d="M24 58c6-12 21-10 26-10s20-2 26 10c-2 15-13 21-26 21s-24-6-26-21z" fill="#fff4df"/>
-          <ellipse cx="38" cy="40" rx="4" ry="2.5" fill="#fff4df"/>
-          <ellipse cx="62" cy="40" rx="4" ry="2.5" fill="#fff4df"/>
-          ${cheeks(59)}
-          ${eyes(38, 62, 50, 5)}
-          <ellipse cx="50" cy="57" rx="4.8" ry="3.4" fill="#1e1b2e"/>
-          <path d="M44 62q6 7 12 0" fill="#ff6b81" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M30 76l20 13 20-13c-6 4-34 4-40 0z" fill="#2563eb" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round"/>
-        `;
+        art = `<path d="M25 43L20 18l21 15M75 43l5-25-21 15" fill="#e69b3a" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="28" ry="25" fill="#e69b3a" stroke="#1e1b2e" stroke-width="3.2"/><path d="M24 58c6-12 21-10 26-10s20-2 26 10c-2 15-13 21-26 21s-24-6-26-21z" fill="#fff4df"/>${cheeks(59)}${eyes(38,62,50,5)}<ellipse cx="50" cy="57" rx="4.8" ry="3.4" fill="#1e1b2e"/><path d="M44 62q6 7 12 0" fill="#ff6b81" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round"/>`;
       } else if (id === 'bunny') {
-        art = `
-          <ellipse cx="36" cy="24" rx="9" ry="21" transform="rotate(-10 36 24)" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="64" cy="24" rx="9" ry="21" transform="rotate(10 64 24)" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="36" cy="25" rx="4.5" ry="13" transform="rotate(-10 36 25)" fill="#ffb3c6"/>
-          <ellipse cx="64" cy="25" rx="4.5" ry="13" transform="rotate(10 64 25)" fill="#ffb3c6"/>
-          <ellipse cx="50" cy="57" rx="27" ry="24" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/>
-          ${cheeks(61)}
-          ${eyes(39, 61, 53)}
-          <path d="M47 59h6l-3 3z" fill="#ff85a1"/>
-          <path d="M44 64q3 3 6 0 3 3 6 0" fill="none" stroke="#1e1b2e" stroke-width="2.3" stroke-linecap="round"/>
-          <g transform="translate(65,30) rotate(16)">
-            <path d="M0 0c-8-6-10 6 0 2 10 4 8-8 0-2z" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="2.2"/>
-            <circle cx="0" cy="1" r="2.8" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="1.8"/>
-          </g>
-        `;
+        art = `<ellipse cx="36" cy="24" rx="9" ry="21" transform="rotate(-10 36 24)" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="64" cy="24" rx="9" ry="21" transform="rotate(10 64 24)" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="36" cy="25" rx="4.5" ry="13" transform="rotate(-10 36 25)" fill="#ffb3c6"/><ellipse cx="64" cy="25" rx="4.5" ry="13" transform="rotate(10 64 25)" fill="#ffb3c6"/><ellipse cx="50" cy="57" rx="27" ry="24" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/>${cheeks(61)}${eyes(39,61,53)}<path d="M47 59h6l-3 3z" fill="#ff85a1"/><path d="M44 64q3 3 6 0 3 3 6 0" fill="none" stroke="#1e1b2e" stroke-width="2.3" stroke-linecap="round"/>`;
       } else if (id === 'frog') {
-        art = `
-          <circle cx="33" cy="34" r="12" fill="#5ce675" stroke="#1e1b2e" stroke-width="3.2"/>
-          <circle cx="67" cy="34" r="12" fill="#5ce675" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="50" cy="57" rx="30" ry="23" fill="#5ce675" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="50" cy="65" rx="20" ry="12" fill="#d9ffdc"/>
-          ${eyes(33, 67, 34, 6)}
-          ${cheeks(58)}
-          <path d="M35 61q15 11 30 0" fill="none" stroke="#1e1b2e" stroke-width="2.8" stroke-linecap="round"/>
-        `;
+        art = `<circle cx="33" cy="34" r="12" fill="#5ce675" stroke="#1e1b2e" stroke-width="3.2"/><circle cx="67" cy="34" r="12" fill="#5ce675" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="50" cy="57" rx="30" ry="23" fill="#5ce675" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="50" cy="65" rx="20" ry="12" fill="#d9ffdc"/>${eyes(33,67,34,6)}${cheeks(58)}<path d="M35 61q15 11 30 0" fill="none" stroke="#1e1b2e" stroke-width="2.8" stroke-linecap="round"/>`;
       } else if (id === 'panda') {
-        art = `
-          <circle cx="28" cy="32" r="11" fill="#1e1b2e" stroke="#1e1b2e" stroke-width="2"/>
-          <circle cx="72" cy="32" r="11" fill="#1e1b2e" stroke="#1e1b2e" stroke-width="2"/>
-          <ellipse cx="50" cy="55" rx="29" ry="25" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="37" cy="52" rx="9" ry="10.5" transform="rotate(-14 37 52)" fill="#1e1b2e"/>
-          <ellipse cx="63" cy="52" rx="9" ry="10.5" transform="rotate(14 63 52)" fill="#1e1b2e"/>
-          ${eliminated ? `
-            <g stroke="#ffffff" stroke-width="3" stroke-linecap="round">
-              <path d="M33 48l8 8M41 48l-8 8M59 48l8 8M67 48l-8 8"/>
-            </g>
-          ` : `
-            <circle cx="38" cy="51" r="4.2" fill="#fff"/>
-            <circle cx="62" cy="51" r="4.2" fill="#fff"/>
-            <circle cx="39" cy="52" r="2.2" fill="#1e1b2e"/>
-            <circle cx="61" cy="52" r="2.2" fill="#1e1b2e"/>
-            <circle cx="37" cy="49.5" r="1.3" fill="#fff"/>
-            <circle cx="63" cy="49.5" r="1.3" fill="#fff"/>
-          `}
-          <ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#1e1b2e"/>
-          <path d="M44 66q6 4 12 0" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M68 25c8-9 18-3 12 5-4 5-10 3-12-5z" fill="#2ec4b6" stroke="#1e1b2e" stroke-width="2.2"/>
-        `;
+        art = `<circle cx="28" cy="32" r="11" fill="#1e1b2e"/><circle cx="72" cy="32" r="11" fill="#1e1b2e"/><ellipse cx="50" cy="55" rx="29" ry="25" fill="#ffffff" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="37" cy="52" rx="9" ry="10.5" transform="rotate(-14 37 52)" fill="#1e1b2e"/><ellipse cx="63" cy="52" rx="9" ry="10.5" transform="rotate(14 63 52)" fill="#1e1b2e"/>${eliminated ? `<g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M33 48l8 8M41 48l-8 8M59 48l8 8M67 48l-8 8"/></g>` : `<circle cx="38" cy="51" r="4.2" fill="#fff"/><circle cx="62" cy="51" r="4.2" fill="#fff"/><circle cx="39" cy="52" r="2.2" fill="#1e1b2e"/><circle cx="61" cy="52" r="2.2" fill="#1e1b2e"/>`}<ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#1e1b2e"/><path d="M44 66q6 4 12 0" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round"/>`;
       } else if (id === 'fox') {
-        art = `
-          <path d="M26 42L19 14l23 15M74 42l7-28-23 15" fill="#f97316" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M27 34l-3-12 10 8M73 34l3-12-10 8" fill="#1e1b2e"/>
-          <path d="M18 56c8-20 20-26 32-26s24 6 32 26c-8 16-20 23-32 23S26 72 18 56z" fill="#f97316" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M22 57c12 1 20 8 28 22 8-14 16-21 28-22-7 15-17 22-28 22S29 72 22 57z" fill="#fff7ed"/>
-          ${cheeks(58)}
-          ${eyes(38, 62, 50, 5)}
-          <circle cx="50" cy="60" r="4" fill="#1e1b2e"/>
-          <path d="M45 66q5 3 10 0" fill="none" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round"/>
-          <rect x="29" y="75" width="42" height="10" rx="5" fill="#14b8a6" stroke="#1e1b2e" stroke-width="2.8"/>
-          <path d="M59 83l5 10 9-3-5-10" fill="#0d9488" stroke="#1e1b2e" stroke-width="2.4" stroke-linejoin="round"/>
-        `;
+        art = `<path d="M26 42L19 14l23 15M74 42l7-28-23 15" fill="#f97316" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/><path d="M18 56c8-20 20-26 32-26s24 6 32 26c-8 16-20 23-32 23S26 72 18 56z" fill="#f97316" stroke="#1e1b2e" stroke-width="3.2"/><path d="M22 57c12 1 20 8 28 22 8-14 16-21 28-22-7 15-17 22-28 22S29 72 22 57z" fill="#fff7ed"/>${cheeks(58)}${eyes(38,62,50,5)}<circle cx="50" cy="60" r="4" fill="#1e1b2e"/>`;
       } else if (id === 'bear') {
-        art = `
-          <circle cx="28" cy="33" r="11" fill="#a47148" stroke="#1e1b2e" stroke-width="3.2"/>
-          <circle cx="72" cy="33" r="11" fill="#a47148" stroke="#1e1b2e" stroke-width="3.2"/>
-          <circle cx="28" cy="33" r="5.5" fill="#e6ccb2"/>
-          <circle cx="72" cy="33" r="5.5" fill="#e6ccb2"/>
-          <ellipse cx="50" cy="54" rx="28" ry="25" fill="#a47148" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="50" cy="61" rx="12" ry="9" fill="#f3e1cc" stroke="#1e1b2e" stroke-width="2"/>
-          ${cheeks(58)}
-          ${eyes(38, 62, 49, 5)}
-          <ellipse cx="50" cy="58" rx="4.5" ry="3.2" fill="#1e1b2e"/>
-          <path d="M45 64q5 4 10 0" fill="none" stroke="#1e1b2e" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M27 78c8 9 38 9 46 0" fill="none" stroke="#ffbe0b" stroke-width="9" stroke-linecap="round"/>
-          <path d="M27 78c8 9 38 9 46 0" fill="none" stroke="#1e1b2e" stroke-width="2.5" stroke-linecap="round"/>
-        `;
+        art = `<circle cx="28" cy="33" r="11" fill="#a47148" stroke="#1e1b2e" stroke-width="3.2"/><circle cx="72" cy="33" r="11" fill="#a47148" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="50" cy="54" rx="28" ry="25" fill="#a47148" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="50" cy="61" rx="12" ry="9" fill="#f3e1cc" stroke="#1e1b2e" stroke-width="2"/>${cheeks(58)}${eyes(38,62,49,5)}<ellipse cx="50" cy="58" rx="4.5" ry="3.2" fill="#1e1b2e"/>`;
       } else if (id === 'ghost') {
-        art = `
-          <g fill="#ffe066" stroke="#1e1b2e" stroke-width="2.4" stroke-linejoin="round">
-            <path d="M50 12l4 8 9-3-3 9 9 3-8 6 5 8-9 1 1 9-8-4-4 8-5-7-8 4 0-9-9-1 5-8-8-6 9-3-3-9 9 3z" opacity="0.72"/>
-          </g>
-          <path d="M27 75V49c0-15 10-25 23-25s23 10 23 25v26l-7-6-8 6-8-6-8 6-8-6z" fill="#ffc4e1" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/>
-          ${cheeks(56)}
-          ${eyes(41, 59, 48, 5)}
-          <path d="M43 57c2 6 12 6 14 0z" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M20 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="1.6"/>
-        `;
+        art = `<path d="M27 75V49c0-15 10-25 23-25s23 10 23 25v26l-7-6-8 6-8-6-8 6-8-6z" fill="#ffc4e1" stroke="#1e1b2e" stroke-width="3.2" stroke-linejoin="round"/>${cheeks(56)}${eyes(41,59,48,5)}<path d="M43 57c2 6 12 6 14 0z" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="2.2"/>`;
       } else if (id === 'dino') {
-        art = `
-          <path d="M36 27l5-9 6 7 6-9 5 9 6-6 3 10" fill="#ff8a00" stroke="#1e1b2e" stroke-width="2.6" stroke-linejoin="round"/>
-          <ellipse cx="50" cy="54" rx="28" ry="26" fill="#3cd070" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="50" cy="68" rx="19" ry="11" fill="#d9ffdc"/>
-          ${cheeks(57)}
-          ${eyes(38, 62, 48, 5.2)}
-          <path d="M39 60q11 8 22 0" fill="#ffffff" stroke="#1e1b2e" stroke-width="2.3" stroke-linecap="round"/>
-        `;
+        art = `<path d="M36 27l5-9 6 7 6-9 5 9 6-6 3 10" fill="#ff8a00" stroke="#1e1b2e" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="28" ry="26" fill="#3cd070" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="50" cy="68" rx="19" ry="11" fill="#d9ffdc"/>${cheeks(57)}${eyes(38,62,48,5.2)}<path d="M39 60q11 8 22 0" fill="#ffffff" stroke="#1e1b2e" stroke-width="2.3"/>`;
       } else if (id === 'penguin') {
-        art = `
-          <ellipse cx="50" cy="56" rx="27" ry="28" fill="#1e293b" stroke="#1e1b2e" stroke-width="3.2"/>
-          <ellipse cx="50" cy="62" rx="20" ry="20" fill="#ffffff"/>
-          ${eliminated ? eyes(39, 61, 49, 4.5) : `
-            <rect x="28" y="42" width="19" height="12" rx="4" fill="#111827" stroke="#1e1b2e" stroke-width="2.5"/>
-            <rect x="53" y="42" width="19" height="12" rx="4" fill="#111827" stroke="#1e1b2e" stroke-width="2.5"/>
-            <path d="M47 46h6" stroke="#1e1b2e" stroke-width="2.8"/>
-            <path d="M32 45l5 5M57 45l5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-          `}
-          <path d="M43 57h14l-7 9z" fill="#ff9f1c" stroke="#1e1b2e" stroke-width="2.4" stroke-linejoin="round"/>
-        `;
+        art = `<ellipse cx="50" cy="56" rx="27" ry="28" fill="#1e293b" stroke="#1e1b2e" stroke-width="3.2"/><ellipse cx="50" cy="62" rx="20" ry="20" fill="#ffffff"/>${eliminated ? eyes(39,61,49,4.5) : `<rect x="28" y="42" width="19" height="12" rx="4" fill="#111827" stroke="#1e1b2e" stroke-width="2.5"/><rect x="53" y="42" width="19" height="12" rx="4" fill="#111827" stroke="#1e1b2e" stroke-width="2.5"/><path d="M47 46h6" stroke="#1e1b2e" stroke-width="2.8"/>`}<path d="M43 57h14l-7 9z" fill="#ff9f1c" stroke="#1e1b2e" stroke-width="2.4"/>`;
       } else if (id === 'chick') {
-        art = `
-          <path d="M44 26c-2-9 7-12 7-4 3-7 10-4 7 4" fill="#ffe135" stroke="#1e1b2e" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="22" cy="60" rx="8" ry="12" transform="rotate(-18 22 60)" fill="#ffd000" stroke="#1e1b2e" stroke-width="2.8"/>
-          <ellipse cx="78" cy="60" rx="8" ry="12" transform="rotate(18 78 60)" fill="#ffd000" stroke="#1e1b2e" stroke-width="2.8"/>
-          <ellipse cx="50" cy="56" rx="28" ry="27" fill="#ffe135" stroke="#1e1b2e" stroke-width="3.2"/>
-          ${cheeks(59)}
-          ${eyes(38, 62, 50, 5.2)}
-          <path d="M44 58l6-4 6 4-6 6z" fill="#ff7b00" stroke="#1e1b2e" stroke-width="2.2" stroke-linejoin="round"/>
-        `;
+        art = `<ellipse cx="50" cy="56" rx="28" ry="27" fill="#ffe135" stroke="#1e1b2e" stroke-width="3.2"/>${cheeks(59)}${eyes(38,62,50,5.2)}<path d="M44 58l6-4 6 4-6 6z" fill="#ff7b00" stroke="#1e1b2e" stroke-width="2.2"/>`;
       } else if (id === 'alien') {
-        art = `
-          <path d="M36 30l-7-14M64 30l7-14" stroke="#1e1b2e" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="28" cy="14" r="5.5" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="2.4"/>
-          <circle cx="72" cy="14" r="5.5" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.4"/>
-          <ellipse cx="50" cy="55" rx="27" ry="25" fill="#72efdd" stroke="#1e1b2e" stroke-width="3.2"/>
-          ${eliminated ? eyes(39, 61, 50, 5) : `
-            <rect x="30" y="42" width="40" height="17" rx="8.5" fill="#3a0ca3" stroke="#1e1b2e" stroke-width="2.6"/>
-            <circle cx="40" cy="50.5" r="4.5" fill="#72efdd"/>
-            <circle cx="60" cy="50.5" r="4.5" fill="#72efdd"/>
-            <circle cx="38.5" cy="49" r="1.8" fill="#fff"/>
-            <circle cx="58.5" cy="49" r="1.8" fill="#fff"/>
-          `}
-          <path d="M43 67q7 5 14 0" fill="none" stroke="#1e1b2e" stroke-width="2.5" stroke-linecap="round"/>
-        `;
+        art = `<path d="M36 30l-7-14M64 30l7-14" stroke="#1e1b2e" stroke-width="3"/><circle cx="28" cy="14" r="5.5" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="2.4"/><circle cx="72" cy="14" r="5.5" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.4"/><ellipse cx="50" cy="55" rx="27" ry="25" fill="#72efdd" stroke="#1e1b2e" stroke-width="3.2"/>${eliminated ? eyes(39,61,50,5) : `<rect x="30" y="42" width="40" height="17" rx="8.5" fill="#3a0ca3" stroke="#1e1b2e" stroke-width="2.6"/><circle cx="40" cy="50.5" r="4.5" fill="#72efdd"/><circle cx="60" cy="50.5" r="4.5" fill="#72efdd"/>`}`;
       } else {
-        // Cartoon Robot ('bot-*')
-        const shellColors = {
-          'bot-blue': '#60a5fa',
-          'bot-mint': '#34d399',
-          'bot-violet': '#a78bfa',
-          'bot-amber': '#fbbf24',
-          'bot-rose': '#fb7185',
-        };
+        const shellColors = { 'bot-blue': '#60a5fa', 'bot-mint': '#34d399', 'bot-violet': '#a78bfa', 'bot-amber': '#fbbf24', 'bot-rose': '#fb7185' };
         const shell = shellColors[id] || '#60a5fa';
-        art = `
-          <line x1="50" y1="26" x2="50" y2="14" stroke="#1e1b2e" stroke-width="3.2"/>
-          <circle cx="50" cy="13" r="5.5" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.6"/>
-          <rect x="16" y="46" width="8" height="16" rx="4" fill="#94a3b8" stroke="#1e1b2e" stroke-width="2.8"/>
-          <rect x="76" y="46" width="8" height="16" rx="4" fill="#94a3b8" stroke="#1e1b2e" stroke-width="2.8"/>
-          <rect x="24" y="28" width="52" height="48" rx="14" fill="${shell}" stroke="#1e1b2e" stroke-width="3.2"/>
-          <rect x="31" y="38" width="38" height="22" rx="7" fill="#1e1b2e"/>
-          ${eliminated ? `
-            <g stroke="#ff5d73" stroke-width="3" stroke-linecap="round">
-              <path d="M38 45l7 7M45 45l-7 7M55 45l7 7M62 45l-7 7"/>
-            </g>
-          ` : `
-            <circle cx="41" cy="49" r="4.6" fill="#06d6a0"/>
-            <circle cx="59" cy="49" r="4.6" fill="#06d6a0"/>
-            <circle cx="39.5" cy="47.5" r="1.7" fill="#fff"/>
-            <circle cx="57.5" cy="47.5" r="1.7" fill="#fff"/>
-          `}
-          <rect x="39" y="65" width="22" height="6" rx="3" fill="#ffffff" stroke="#1e1b2e" stroke-width="2"/>
-          <line x1="46" y1="65" x2="46" y2="71" stroke="#1e1b2e" stroke-width="1.6"/>
-          <line x1="54" y1="65" x2="54" y2="71" stroke="#1e1b2e" stroke-width="1.6"/>
-        `;
+        art = `<line x1="50" y1="26" x2="50" y2="14" stroke="#1e1b2e" stroke-width="3.2"/><circle cx="50" cy="13" r="5.5" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.6"/><rect x="24" y="28" width="52" height="48" rx="14" fill="${shell}" stroke="#1e1b2e" stroke-width="3.2"/><rect x="31" y="38" width="38" height="22" rx="7" fill="#1e1b2e"/>${eliminated ? `<g stroke="#ff5d73" stroke-width="3" stroke-linecap="round"><path d="M38 45l7 7M45 45l-7 7M55 45l7 7M62 45l-7 7"/></g>` : `<circle cx="41" cy="49" r="4.6" fill="#06d6a0"/><circle cx="59" cy="49" r="4.6" fill="#06d6a0"/>`}<rect x="39" y="65" width="22" height="6" rx="3" fill="#ffffff" stroke="#1e1b2e" stroke-width="2"/>`;
       }
 
-      const crownSVG = winner ? `
-        <g transform="translate(50, 12)">
-          <path d="M-19 10L-22-9-8 1 0-12 8 1 22-9 19 10z" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round"/>
-          <circle cx="-22" cy="-9" r="2.8" fill="#ff4d6d" stroke="#1e1b2e" stroke-width="1.5"/>
-          <circle cx="0" cy="-12" r="3" fill="#06d6a0" stroke="#1e1b2e" stroke-width="1.5"/>
-          <circle cx="22" cy="-9" r="2.8" fill="#3a86ff" stroke="#1e1b2e" stroke-width="1.5"/>
-        </g>
-      ` : '';
+      const crownSVG = winner ? `<g transform="translate(50, 12)"><path d="M-19 10L-22-9-8 1 0-12 8 1 22-9 19 10z" fill="#ffbe0b" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round"/></g>` : '';
 
       return `
         <div class="relative inline-flex items-center justify-center ${cls} ${winner ? 'avatar-winner-halo' : ''}">
@@ -1014,9 +837,7 @@
                 <stop offset="0%" stop-color="${c1}"/>
                 <stop offset="100%" stop-color="${c2}"/>
               </linearGradient>
-              <clipPath id="clip_${uid}">
-                <circle cx="50" cy="52" r="44"/>
-              </clipPath>
+              <clipPath id="clip_${uid}"><circle cx="50" cy="52" r="44"/></clipPath>
             </defs>
             <circle cx="50" cy="52" r="45.5" fill="url(#bg_${uid})" stroke="#1e1b2e" stroke-width="3.6"/>
             <g clip-path="url(#clip_${uid})">${art}</g>
@@ -1031,83 +852,23 @@
        3. BUILT-IN 320 THAI WORD BANK (10 Categories × 32 Words)
        ========================================================================= */
     const DEFAULT_CATEGORIES = {
-      "สัตว์": [
-        "แมวส้ม", "ช้าง", "ฉลาม", "เพนกวิน", "จระเข้", "หมีแพนด้า", "จิงโจ้", "นกยูง",
-        "แมงกะพรุน", "ปลาทอง", "งูเห่า", "ลิง", "กระต่าย", "เต่า", "ผึ้ง", "ยุง", "จิ้งจก",
-        "ตุ๊กแก", "แมลงสาบ", "หอยทาก", "ปูม้า", "ม้าน้ำ", "โลมา", "วาฬ", "กบ", "นกแก้ว",
-        "ชิบะอินุ", "คาปิบาร่า", "ยีราฟ", "สลอธ", "แฮมสเตอร์", "มดแดง"
-      ],
-      "อาหารและขนม": [
-        "ต้มยำกุ้ง", "ส้มตำ", "หมูกระทะ", "ชาบู", "ข้าวเหนียวมะม่วง", "ก๋วยเตี๋ยวเรือ",
-        "ชานมไข่มุก", "ผัดไทย", "มาม่า", "ข้าวมันไก่", "พิซซ่า", "ซูชิ", "โรตี", "ทุเรียน",
-        "ปาท่องโก๋", "ข้าวซอย", "ยำวุ้นเส้น", "ไข่เจียว", "ไก่ทอด", "บิงซู", "ชาเย็น",
-        "กาแฟดำ", "น้ำแข็งไส", "ขนมครก", "ทอดมัน", "ข้าวคลุกกะปิ", "แฮมเบอร์เกอร์",
-        "สเต๊ก", "กะเพราหมูกรอบ", "บะหมี่เกี๊ยว", "เฉาก๊วย", "น้ำเต้าหู้"
-      ],
-      "อาชีพ": [
-        "หมอฟัน", "นักบิน", "ตำรวจ", "ครู", "เชฟ", "นักฟุตบอล", "วินมอเตอร์ไซค์",
-        "แม่ค้าส้มตำ", "โปรแกรมเมอร์", "ยูทูปเบอร์", "ทนายความ", "พยาบาล", "นักดับเพลิง",
-        "ช่างตัดผม", "พนักงานร้านสะดวกซื้อ", "ดีเจ", "นักมายากล", "กัปตันเรือ", "คนขับแท็กซี่",
-        "ช่างซ่อมรถ", "ศิลปิน", "นักร้อง", "ดารา", "สถาปนิก", "นักข่าว", "ตากล้อง",
-        "รปภ.", "เภสัชกร", "นักบินอวกาศ", "คนขายลอตเตอรี่", "โค้ชฟิตเนส", "บาริสต้า"
-      ],
-      "สถานที่": [
-        "โรงพยาบาล", "สวนสัตว์", "ตลาดนัดกลางคืน", "ห้างสรรพสินค้า", "โรงเรียน", "ทะเล",
-        "รถไฟฟ้า BTS", "สนามบิน", "เซเว่น", "วัด", "โรงหนัง", "สวนน้ำ", "ฟิตเนส",
-        "ร้านหมูกระทะ", "ปั๊มน้ำมัน", "ห้องน้ำสาธารณะ", "คาเฟ่", "ร้านทำฟัน", "ห้องสมุด",
-        "ดวงจันทร์", "ป่าดงดิบ", "เกาะร้าง", "ธนาคาร", "สนามฟุตบอล", "ป้ายรถเมล์",
-        "สนามเด็กเล่น", "ร้านเกม", "ตลาดสด", "ลานจอดรถ", "ร้านตัดผม", "ร้านซักรีด", "น้ำตก"
-      ],
-      "สิ่งของรอบตัว": [
-        "แปรงสีฟัน", "ไมโครเวฟ", "พัดลม", "ตู้เย็น", "หูฟังบลูทูธ", "พาวเวอร์แบงค์",
-        "นาฬิกาปลุก", "คีย์บอร์ด", "เครื่องซักผ้า", "ร่ม", "หม้อหุงข้าว", "ทีวี", "รีโมทแอร์",
-        "ไม้กวาด", "กรรไกรตัดเล็บ", "ลิปมัน", "แว่นกันแดด", "กระติกน้ำ", "กระจก", "ถังขยะ",
-        "ปากกา", "ยางลบ", "เครื่องคิดเลข", "ปลั๊กพ่วง", "ไฟฉาย", "หมอนข้าง", "ไดร์เป่าผม",
-        "ช้อนส้อม", "มีดทำครัว", "แก้วน้ำ", "กุญแจบ้าน", "ยาสีฟัน"
-      ],
-      "กีฬาและเกม": [
-        "ฟุตบอล", "แบดมินตัน", "ว่ายน้ำ", "โบว์ลิ่ง", "คาราโอเกะ", "ตกปลา", "ปีนเขา",
-        "ปั่นจักรยาน", "บาสเกตบอล", "มวยไทย", "ปิงปอง", "วอลเลย์บอล", "วิ่งมาราธอน",
-        "โยคะ", "เทนนิส", "กอล์ฟ", "หมากรุก", "เป่ายิ้งฉุบ", "ซ่อนแอบ", "กระโดดเชือก",
-        "ชักเย่อ", "สเก็ตบอร์ด", "เซิร์ฟบอร์ด", "ยิงธนู", "ดำน้ำ", "ตั้งแคมป์", "เต้นแอโรบิก",
-        "ปาเป้า", "บิลเลียด", "ฟุตซอล", "ROV", "Minecraft"
-      ],
-      "หนัง ซีรีส์ และการ์ตูน": [
-        "โดราเอมอน", "โคนัน", "สไปเดอร์แมน", "แฮร์รี่ พอตเตอร์", "ชินจัง", "มินเนี่ยน",
-        "ปิกาจู", "นารูโตะ", "วันพีซ", "ไททัน", "แบทแมน", "ไอรอนแมน", "สตาร์วอร์ส",
-        "ทอย สตอรี่", "โฟรเซ่น", "กังฟูแพนด้า", "สควิดเกม", "บุพเพสันนิวาส", "ธี่หยด",
-        "สัปเหร่อ", "หลานม่า", "ดาบพิฆาตอสูร", "สปายเอ็กซ์แฟมิลี", "ทอมแอนด์เจอร์รี่",
-        "สพันจ์บ็อบ", "คิดไคโตะ", "ก๊อตซิลล่า", "จูราสสิคพาร์ค", "อเวนเจอร์ส", "ชเร็ค",
-        "กัปตันอเมริกา", "โตเกียวรีเวนเจอร์ส"
-      ],
-      "ยานพาหนะและการเดินทาง": [
-        "มอเตอร์ไซค์", "ตุ๊กตุ๊ก", "เรือดำน้ำ", "เครื่องบิน", "เฮลิคอปเตอร์", "รถไฟเหาะ",
-        "จรวด", "รถพยาบาล", "สกู๊ตเตอร์", "รถถัง", "จักรยาน", "เรือหางยาว", "รถเมล์",
-        "แท็กซี่", "รถดับเพลิง", "รถไถ", "เรือสำราญ", "บอลลูนลมร้อน", "รถกระบะ",
-        "รถสปอร์ต", "รถสองแถว", "เรือคายัค", "รถไฟฟ้าใต้ดิน", "รถขยะ", "กระเช้าลอยฟ้า",
-        "รถเข็นช้อปปิ้ง", "เรือใบ", "เจ็ตสกี", "ซาเล้ง", "รถไฟความเร็วสูง", "เรือเฟอร์รี่", "แพ"
-      ],
-      "ธรรมชาติและอวกาศ": [
-        "รุ้งกินน้ำ", "พายุ", "ฟ้าร้อง", "หิมะ", "ภูเขาไฟ", "แผ่นดินไหว", "ทะเลทราย",
-        "น้ำท่วม", "พระอาทิตย์ตก", "พระจันทร์เต็มดวง", "ดาวตก", "หลุมดำ", "ดาวเสาร์",
-        "ดาวอังคาร", "ทางช้างเผือก", "สถานีอวกาศ", "หมอก", "ลูกเห็บ", "สึนามิ", "ลมหนาว",
-        "แดดจัด", "ป่าไผ่", "ถ้ำ", "เกาะ", "ลำธาร", "แม่น้ำ", "ทะเลสาบ", "ต้นมะพร้าว",
-        "ดอกทานตะวัน", "กระบองเพชร", "ฟ้าผ่า", "แสงเหนือ"
-      ],
-      "ตัวละครและคนดัง": [
-        "ลิซ่า", "แบมแบม", "หมูเด้ง", "หมีเนย", "ลาบูบู้", "ซานต้าคลอส", "เจ้าหญิงเอลซ่า",
-        "แม่มด", "แวมไพร์", "ซอมบี้", "นินจา", "โจรสลัด", "ซูเปอร์แมน", "หุ่นยนต์",
-        "เอเลี่ยน", "ผีกระสือ", "นางเงือก", "มังกร", "พ่อมด", "นักรบ", "คาวบอย",
-        "มนุษย์ต่างดาว", "เมสซี่", "โรนัลโด้", "เชอร์ล็อก โฮล์มส์", "มิสเตอร์บีน",
-        "แจ็ก สแปร์โรว์", "หมีพูห์", "สนูปปี้", "คิตตี้", "มาริโอ", "โซนิค"
-      ]
+      "สัตว์": ["แมวส้ม","ช้าง","ฉลาม","เพนกวิน","จระเข้","หมีแพนด้า","จิงโจ้","นกยูง","แมงกะพรุน","ปลาทอง","งูเห่า","ลิง","กระต่าย","เต่า","ผึ้ง","ยุง","จิ้งจก","ตุ๊กแก","แมลงสาบ","หอยทาก","ปูม้า","ม้าน้ำ","โลมา","วาฬ","กบ","นกแก้ว","ชิบะอินุ","คาปิบาร่า","ยีราฟ","สลอธ","แฮมสเตอร์","มดแดง"],
+      "อาหารและขนม": ["ต้มยำกุ้ง","ส้มตำ","หมูกระทะ","ชาบู","ข้าวเหนียวมะม่วง","ก๋วยเตี๋ยวเรือ","ชานมไข่มุก","ผัดไทย","มาม่า","ข้าวมันไก่","พิซซ่า","ซูชิ","โรตี","ทุเรียน","ปาท่องโก๋","ข้าวซอย","ยำวุ้นเส้น","ไข่เจียว","ไก่ทอด","บิงซู","ชาเย็น","กาแฟดำ","น้ำแข็งไส","ขนมครก","ทอดมัน","ข้าวคลุกกะปิ","แฮมเบอร์เกอร์","สเต๊ก","กะเพราหมูกรอบ","บะหมี่เกี๊ยว","เฉาก๊วย","น้ำเต้าหู้"],
+      "อาชีพ": ["หมอฟัน","นักบิน","ตำรวจ","ครู","เชฟ","นักฟุตบอล","วินมอเตอร์ไซค์","แม่ค้าส้มตำ","โปรแกรมเมอร์","ยูทูปเบอร์","ทนายความ","พยาบาล","นักดับเพลิง","ช่างตัดผม","พนักงานร้านสะดวกซื้อ","ดีเจ","นักมายากล","กัปตันเรือ","คนขับแท็กซี่","ช่างซ่อมรถ","ศิลปิน","นักร้อง","ดารา","สถาปนิก","นักข่าว","ตากล้อง","รปภ.","เภสัชกร","นักบินอวกาศ","คนขายลอตเตอรี่","โค้ชฟิตเนส","บาริสต้า"],
+      "สถานที่": ["โรงพยาบาล","สวนสัตว์","ตลาดนัดกลางคืน","ห้างสรรพสินค้า","โรงเรียน","ทะเล","รถไฟฟ้า BTS","สนามบิน","เซเว่น","วัด","โรงหนัง","สวนน้ำ","ฟิตเนส","ร้านหมูกระทะ","ปั๊มน้ำมัน","ห้องน้ำสาธารณะ","คาเฟ่","ร้านทำฟัน","ห้องสมุด","ดวงจันทร์","ป่าดงดิบ","เกาะร้าง","ธนาคาร","สนามฟุตบอล","ป้ายรถเมล์","สนามเด็กเล่น","ร้านเกม","ตลาดสด","ลานจอดรถ","ร้านตัดผม","ร้านซักรีด","น้ำตก"],
+      "สิ่งของรอบตัว": ["แปรงสีฟัน","ไมโครเวฟ","พัดลม","ตู้เย็น","หูฟังบลูทูธ","พาวเวอร์แบงค์","นาฬิกาปลุก","คีย์บอร์ด","เครื่องซักผ้า","ร่ม","หม้อหุงข้าว","ทีวี","รีโมทแอร์","ไม้กวาด","กรรไกรตัดเล็บ","ลิปมัน","แว่นกันแดด","กระติกน้ำ","กระจก","ถังขยะ","ปากกา","ยางลบ","เครื่องคิดเลข","ปลั๊กพ่วง","ไฟฉาย","หมอนข้าง","ไดร์เป่าผม","ช้อนส้อม","มีดทำครัว","แก้วน้ำ","กุญแจบ้าน","ยาสีฟัน"],
+      "กีฬาและเกม": ["ฟุตบอล","แบดมินตัน","ว่ายน้ำ","โบว์ลิ่ง","คาราโอเกะ","ตกปลา","ปีนเขา","ปั่นจักรยาน","บาสเกตบอล","มวยไทย","ปิงปอง","วอลเลย์บอล","วิ่งมาราธอน","โยคะ","เทนนิส","กอล์ฟ","หมากรุก","เป่ายิ้งฉุบ","ซ่อนแอบ","กระโดดเชือก","ชักเย่อ","สเก็ตบอร์ด","เซิร์ฟบอร์ด","ยิงธนู","ดำน้ำ","ตั้งแคมป์","เต้นแอโรบิก","ปาเป้า","บิลเลียด","ฟุตซอล","ROV","Minecraft"],
+      "หนัง ซีรีส์ และการ์ตูน": ["โดราเอมอน","โคนัน","สไปเดอร์แมน","แฮร์รี่ พอตเตอร์","ชินจัง","มินเนี่ยน","ปิกาจู","นารูโตะ","วันพีซ","ไททัน","แบทแมน","ไอรอนแมน","สตาร์วอร์ส","ทอย สตอรี่","โฟรเซ่น","กังฟูแพนด้า","สควิดเกม","บุพเพสันนิวาส","ธี่หยด","สัปเหร่อ","หลานม่า","ดาบพิฆาตอสูร","สปายเอ็กซ์แฟมิลี","ทอมแอนด์เจอร์รี่","สพันจ์บ็อบ","คิดไคโตะ","ก๊อตซิลล่า","จูราสสิคพาร์ค","อเวนเจอร์ส","ชเร็ค","กัปตันอเมริกา","โตเกียวรีเวนเจอร์ส"],
+      "ยานพาหนะและการเดินทาง": ["มอเตอร์ไซค์","ตุ๊กตุ๊ก","เรือดำน้ำ","เครื่องบิน","เฮลิคอปเตอร์","รถไฟเหาะ","จรวด","รถพยาบาล","สกู๊ตเตอร์","รถถัง","จักรยาน","เรือหางยาว","รถเมล์","แท็กซี่","รถดับเพลิง","รถไถ","เรือสำราญ","บอลลูนลมร้อน","รถกระบะ","รถสปอร์ต","รถสองแถว","เรือคายัค","รถไฟฟ้าใต้ดิน","รถขยะ","กระเช้าลอยฟ้า","รถเข็นช้อปปิ้ง","เรือใบ","เจ็ตสกี","ซาเล้ง","รถไฟความเร็วสูง","เรือเฟอร์รี่","แพ"],
+      "ธรรมชาติและอวกาศ": ["รุ้งกินน้ำ","พายุ","ฟ้าร้อง","หิมะ","ภูเขาไฟ","แผ่นดินไหว","ทะเลทราย","น้ำท่วม","พระอาทิตย์ตก","พระจันทร์เต็มดวง","ดาวตก","หลุมดำ","ดาวเสาร์","ดาวอังคาร","ทางช้างเผือก","สถานีอวกาศ","หมอก","ลูกเห็บ","สึนามิ","ลมหนาว","แดดจัด","ป่าไผ่","ถ้ำ","เกาะ","ลำธาร","แม่น้ำ","ทะเลสาบ","ต้นมะพร้าว","ดอกทานตะวัน","กระบองเพชร","ฟ้าผ่า","แสงเหนือ"],
+      "ตัวละครและคนดัง": ["ลิซ่า","แบมแบม","หมูเด้ง","หมีเนย","ลาบูบู้","ซานต้าคลอส","เจ้าหญิงเอลซ่า","แม่มด","แวมไพร์","ซอมบี้","นินจา","โจรสลัด","ซูเปอร์แมน","หุ่นยนต์","เอเลี่ยน","ผีกระสือ","นางเงือก","มังกร","พ่อมด","นักรบ","คาวบอย","มนุษย์ต่างดาว","เมสซี่","โรนัลโด้","เชอร์ล็อก โฮล์มส์","มิสเตอร์บีน","แจ็ก สแปร์โรว์","หมีพูห์","สนูปปี้","คิตตี้","มาริโอ","โซนิค"]
     };
 
     const ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const PEER_PREFIX = 'taboo-forehead-p2p-';
 
     /* =========================================================================
-       4. WEB AUDIO API SOUND EFFECTS
+       4. WEB AUDIO API SFX
        ========================================================================= */
     const Sound = {
       ctx: null,
@@ -1146,16 +907,22 @@
         this.tone(180, 0.16, 'sawtooth', 0.14, 0);
         this.tone(110, 0.26, 'triangle', 0.18, 0.1);
       },
-      revive() {
-        this.unlock();
-        this.tone(440, 0.12, 'sine', 0.14, 0);
-        this.tone(659.25, 0.18, 'sine', 0.15, 0.08);
-      },
       top3() {
         this.unlock();
         this.tone(587.33, 0.12, 'triangle', 0.17, 0);
         this.tone(739.99, 0.12, 'triangle', 0.17, 0.1);
         this.tone(880, 0.26, 'triangle', 0.19, 0.2);
+      },
+      spotlight() {
+        this.unlock();
+        this.tone(330, 0.14, 'triangle', 0.16, 0);
+        this.tone(440, 0.14, 'triangle', 0.16, 0.12);
+        this.tone(587.33, 0.18, 'triangle', 0.18, 0.24);
+        this.tone(659.25, 0.34, 'sine', 0.2, 0.38);
+      },
+      correctBonus() {
+        this.unlock();
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, 0.2, 'triangle', 0.19, i * 0.08));
       },
       win() {
         this.unlock();
@@ -1170,7 +937,7 @@
     };
 
     /* =========================================================================
-       5. IDENTITY, STORAGE & UTILITIES
+       5. IDENTITY, STORAGE & HELPERS
        ========================================================================= */
     const $ = (id) => document.getElementById(id);
 
@@ -1190,12 +957,8 @@
         return raw ? JSON.parse(raw) : {};
       } catch { return {}; }
     }
-    function saveCustomCats(obj) {
-      localStorage.setItem('taboo_p2p_custom_cats_v2', JSON.stringify(obj));
-    }
-    function getAllCategories() {
-      return Object.assign({}, DEFAULT_CATEGORIES, loadCustomCats());
-    }
+    function saveCustomCats(obj) { localStorage.setItem('taboo_p2p_custom_cats_v2', JSON.stringify(obj)); }
+    function getAllCategories() { return Object.assign({}, DEFAULT_CATEGORIES, loadCustomCats()); }
 
     function esc(str) {
       const d = document.createElement('div');
@@ -1231,13 +994,8 @@
       setTimeout(() => div.remove(), 2900);
     }
 
-    function showError(msg) {
-      $('errorBannerText').textContent = msg;
-      $('errorBanner').classList.remove('hidden-view');
-    }
-    function hideError() {
-      $('errorBanner').classList.add('hidden-view');
-    }
+    function showError(msg) { $('errorBannerText').textContent = msg; $('errorBanner').classList.remove('hidden-view'); }
+    function hideError() { $('errorBanner').classList.add('hidden-view'); }
 
     function showScreen(id) {
       ['screenHome', 'screenLobby', 'screenGame', 'screenRoundEnd', 'screenGameOver'].forEach(s => {
@@ -1280,20 +1038,10 @@
       setTimeout(() => { layer.innerHTML = ''; }, 4400);
     }
 
-    /* =========================================================================
-       6. DETERMINISTIC SCORING HELPER (Zero drift on Revive / Undo)
-       ========================================================================= */
-    function scoringModeForCount(n) {
-      return n >= 5 ? 'top3' : 'normal';
-    }
+    function scoringModeForCount(n) { return n >= 5 ? 'top3' : 'normal'; }
 
     function recomputeAllScores(state) {
-      // Reset every player's total & roundScores from authoritative history + active awards
-      Object.values(state.players).forEach(p => {
-        p.score = 0;
-        p.roundScores = {};
-      });
-
+      Object.values(state.players).forEach(p => { p.score = 0; p.roundScores = {}; });
       state.roundHistory.forEach(entry => {
         const rNum = entry.round;
         Object.entries(entry.awards || {}).forEach(([pid, aw]) => {
@@ -1304,9 +1052,7 @@
           }
         });
       });
-
-      // If currently playing (not yet pushed to roundHistory), add active awards
-      if (state.status === 'playing' && state.round > 0) {
+      if ((state.status === 'playing' || state.status === 'final_guess') && state.round > 0) {
         Object.entries(state.awards || {}).forEach(([pid, aw]) => {
           if (state.players[pid]) {
             const pts = Number(aw.points) || 0;
@@ -1318,7 +1064,7 @@
     }
 
     /* =========================================================================
-       7. DUAL ZERO-DATABASE NETWORK (PeerJS + BroadcastChannel)
+       6. DUAL ZERO-DATABASE NETWORK (PeerJS + BroadcastChannel)
        ========================================================================= */
     function loadScript(src) {
       return new Promise((resolve, reject) => {
@@ -1340,13 +1086,11 @@
         try {
           await loadScript('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js');
           return Boolean(window.Peer);
-        } catch {
-          return false;
-        }
+        } catch { return false; }
       }
     }
 
-    let role = null; // 'host' | 'guest'
+    let role = null;
     let roomCode = '';
     let peer = null;
     let hostConn = null;
@@ -1357,10 +1101,9 @@
     let clockTimer = null;
 
     let hostState = null;
-    let hostSecrets = {}; // playerId -> word
+    let hostSecrets = {};
     let guestView = null;
 
-    // Reactive SFX tracking
     let prevStatus = null;
     let prevRound = 0;
     let prevElimSeq = 0;
@@ -1368,8 +1111,13 @@
     let lastTickSec = -1;
     let timesUpRound = 0;
 
+    // 2-tap inline eliminate confirmation (NO Revive/Undo)
+    let pendingElimId = null;
+    let pendingElimTimer = null;
+
     function newPeer(id) {
       const cfg = {
+        debug: 0,
         config: {
           iceServers: [
             { urls: 'stun:stun.l.google.com:19302' },
@@ -1396,6 +1144,8 @@
       if (joinTimeout) { clearTimeout(joinTimeout); joinTimeout = null; }
       if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+      if (pendingElimTimer) { clearTimeout(pendingElimTimer); pendingElimTimer = null; }
+      pendingElimId = null;
       if (bc) { bc.close(); bc = null; }
       guestConns.forEach(c => { try { c.close(); } catch {} });
       guestConns.clear();
@@ -1409,14 +1159,11 @@
     }
 
     window.addEventListener('beforeunload', (e) => {
-      if (role === 'host' && hostState) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
+      if (role === 'host' && hostState) { e.preventDefault(); e.returnValue = ''; }
     });
 
     /* =========================================================================
-       8. HOST STATE & PERSONALIZED ANTI-CHEAT BROADCAST
+       7. HOST STATE & ANTI-CHEAT PERSONALIZED BROADCAST
        ========================================================================= */
     function initHostState(code) {
       const allCats = Object.keys(getAllCategories());
@@ -1437,28 +1184,20 @@
         usedCategories: [],
         usedWords: [],
         roundPlayerCount: 1,
-        scoringMode: 'normal', // 'normal' (<5) | 'top3' (>=5)
+        scoringMode: 'normal',
         top3Ids: [],
         winnerId: null,
+        finalGuessResult: null, // null | 'wrong' | 'correct'
         endedEarly: false,
         eliminationSeq: 0,
-        lastElimId: null,
-        awards: {}, // { playerId: { points, isTop3, isWinner } }
+        awards: {},
         roundHistory: [],
         players: {
           [myPlayerId]: {
-            id: myPlayerId,
-            name: myName,
-            avatarId: myAvatarId,
-            isBot: false,
-            online: true,
-            lastSeen: Date.now(),
-            score: 0,
-            roundScores: {},
-            alive: true,
-            eliminatedOrder: null,
-            peeked: false,
-            joinedAt: Date.now(),
+            id: myPlayerId, name: myName, avatarId: myAvatarId,
+            isBot: false, online: true, lastSeen: Date.now(),
+            score: 0, roundScores: {}, alive: true, eliminatedOrder: null,
+            peeked: false, joinedAt: Date.now(),
           }
         }
       };
@@ -1473,19 +1212,13 @@
       const playersOut = {};
       Object.values(hostState.players).forEach(p => {
         const isSelf = p.id === recipientId;
-        const hideOwn = hostState.status === 'playing' && p.alive && isSelf;
+        const hideOwn = (hostState.status === 'playing' || hostState.status === 'final_guess') && p.alive && isSelf;
         playersOut[p.id] = {
-          id: p.id,
-          name: p.name,
-          avatarId: p.avatarId,
-          isBot: p.isBot,
-          online: p.online,
-          score: p.score,
-          roundScores: p.roundScores,
-          alive: p.alive,
-          eliminatedOrder: p.eliminatedOrder,
-          peeked: p.peeked,
-          joinedAt: p.joinedAt,
+          id: p.id, name: p.name, avatarId: p.avatarId,
+          isBot: p.isBot, online: p.online,
+          score: p.score, roundScores: p.roundScores,
+          alive: p.alive, eliminatedOrder: p.eliminatedOrder,
+          peeked: p.peeked, joinedAt: p.joinedAt,
           word: hideOwn ? null : (hostSecrets[p.id] || null),
         };
       });
@@ -1494,26 +1227,16 @@
         type: 'STATE',
         to: recipientId,
         state: {
-          code: hostState.code,
-          hostId: hostState.hostId,
-          status: hostState.status,
-          round: hostState.round,
-          totalRounds: hostState.totalRounds,
-          timerMinutes: hostState.timerMinutes,
-          remainingMs: rem,
-          paused: hostState.paused,
-          showCategory: hostState.showCategory,
-          selectedCategories: hostState.selectedCategories,
-          currentCategory: hostState.currentCategory,
-          roundPlayerCount: hostState.roundPlayerCount,
-          scoringMode: hostState.scoringMode,
-          top3Ids: hostState.top3Ids,
-          winnerId: hostState.winnerId,
-          endedEarly: hostState.endedEarly,
-          eliminationSeq: hostState.eliminationSeq,
-          lastElimId: hostState.lastElimId,
-          awards: hostState.awards,
-          roundHistory: hostState.roundHistory,
+          code: hostState.code, hostId: hostState.hostId,
+          status: hostState.status, round: hostState.round,
+          totalRounds: hostState.totalRounds, timerMinutes: hostState.timerMinutes,
+          remainingMs: rem, paused: hostState.paused,
+          showCategory: hostState.showCategory, selectedCategories: hostState.selectedCategories,
+          currentCategory: hostState.currentCategory, roundPlayerCount: hostState.roundPlayerCount,
+          scoringMode: hostState.scoringMode, top3Ids: hostState.top3Ids,
+          winnerId: hostState.winnerId, finalGuessResult: hostState.finalGuessResult,
+          endedEarly: hostState.endedEarly, eliminationSeq: hostState.eliminationSeq,
+          awards: hostState.awards, roundHistory: hostState.roundHistory,
           players: playersOut,
         }
       };
@@ -1558,18 +1281,10 @@
             return;
           }
           hostState.players[pid] = {
-            id: pid,
-            name: (msg.name || 'ผู้เล่น').slice(0, 18),
-            avatarId: av,
-            isBot: false,
-            online: true,
-            lastSeen: Date.now(),
-            score: 0,
-            roundScores: {},
-            alive: true,
-            eliminatedOrder: null,
-            peeked: false,
-            joinedAt: Date.now(),
+            id: pid, name: (msg.name || 'ผู้เล่น').slice(0, 18), avatarId: av,
+            isBot: false, online: true, lastSeen: Date.now(),
+            score: 0, roundScores: {}, alive: true, eliminatedOrder: null,
+            peeked: false, joinedAt: Date.now(),
           };
           Sound.pop();
           toast(`${hostState.players[pid].name} เข้าห้องแล้ว`, 'ok');
@@ -1586,10 +1301,7 @@
         if (p) { p.online = true; p.lastSeen = Date.now(); }
       } else if (msg.type === 'PEEK') {
         const p = hostState.players[msg.playerId];
-        if (p && !p.alive) {
-          p.peeked = true;
-          broadcastState();
-        }
+        if (p && !p.alive) { p.peeked = true; broadcastState(); }
       } else if (msg.type === 'LEAVE') {
         if (hostState.status === 'lobby') {
           delete hostState.players[msg.playerId];
@@ -1629,10 +1341,7 @@
       if (!loaded) { setConnPill('local'); return; }
       try {
         peer = newPeer(PEER_PREFIX + roomCode);
-        peer.on('open', () => {
-          setConnPill('host-p2p');
-          toast(`สร้างห้อง ${roomCode} พร้อมแล้ว`, 'ok');
-        });
+        peer.on('open', () => { setConnPill('host-p2p'); toast(`สร้างห้อง ${roomCode} พร้อมแล้ว`, 'ok'); });
         peer.on('connection', (conn) => {
           conn.on('data', (d) => handleHostMsg(d, conn));
           conn.on('close', () => {
@@ -1706,10 +1415,7 @@
         peer.on('open', () => {
           const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
           hostConn = conn;
-          conn.on('open', () => {
-            setConnPill('guest-p2p');
-            conn.send(joinPayload);
-          });
+          conn.on('open', () => { setConnPill('guest-p2p'); conn.send(joinPayload); });
           conn.on('data', (d) => handleGuestMsg(d));
           conn.on('error', () => setConnPill('local'));
         });
@@ -1718,7 +1424,7 @@
     }
 
     /* =========================================================================
-       9. GAMEPLAY ACTIONS (HOST AUTHORITATIVE + CONDITIONAL SCORING)
+       8. GAMEPLAY ACTIONS
        ========================================================================= */
     function hostSyncClock() {
       if (!hostState || hostState.status !== 'playing' || hostState.paused) return;
@@ -1758,17 +1464,19 @@
       hostState.round = hostState.status === 'lobby' ? 1 : hostState.round + 1;
       hostState.status = 'playing';
       hostState.roundPlayerCount = pList.length;
-      hostState.scoringMode = scoringModeForCount(pList.length); // 'normal' (<5) | 'top3' (>=5)
+      hostState.scoringMode = scoringModeForCount(pList.length);
       hostState.currentCategory = cat;
       hostState.remainingMs = hostState.timerMinutes * 60 * 1000;
       hostState.timerAnchorAt = Date.now();
       hostState.paused = false;
       hostState.top3Ids = [];
       hostState.winnerId = null;
+      hostState.finalGuessResult = null;
       hostState.endedEarly = false;
       hostState.eliminationSeq = 0;
-      hostState.lastElimId = null;
       hostState.awards = {};
+      pendingElimId = null;
+      if (pendingElimTimer) { clearTimeout(pendingElimTimer); pendingElimTimer = null; }
       timesUpRound = 0;
 
       broadcastState();
@@ -1777,24 +1485,26 @@
     function hostRebuildAwardsFromAliveState() {
       const alive = Object.values(hostState.players).filter(p => p.alive);
       const awards = {};
+      const isTop3Mode = hostState.scoringMode === 'top3';
 
-      if (hostState.scoringMode === 'top3') {
-        // 5+ player mode: Top 3 earn +1 each
+      if (isTop3Mode) {
         hostState.top3Ids.forEach(pid => {
-          awards[pid] = { points: 1, isTop3: true, isWinner: false };
+          awards[pid] = { points: 1, top3Bonus: 1, winBonus: 0, guessBonus: 0, isTop3: true, isWinner: false };
         });
       }
 
       if (alive.length === 1) {
         const winId = alive[0].id;
         hostState.winnerId = winId;
-        if (hostState.scoringMode === 'top3') {
-          if (!hostState.top3Ids.includes(winId)) hostState.top3Ids.push(winId);
-          awards[winId] = { points: 3, isTop3: true, isWinner: true };
-        } else {
-          // < 5 player Normal Mode: ONLY winner gets +2, no Top 3 bonus!
-          awards[winId] = { points: 2, isTop3: false, isWinner: true };
-        }
+        const top3Bonus = isTop3Mode ? 1 : 0;
+        const winBonus = 2;
+        const guessBonus = hostState.finalGuessResult === 'correct' ? 1 : 0;
+        if (isTop3Mode && !hostState.top3Ids.includes(winId)) hostState.top3Ids.push(winId);
+        awards[winId] = {
+          points: top3Bonus + winBonus + guessBonus,
+          top3Bonus, winBonus, guessBonus,
+          isTop3: isTop3Mode, isWinner: true,
+        };
       } else {
         hostState.winnerId = null;
       }
@@ -1805,21 +1515,20 @@
     function hostCommitRoundHistory() {
       const rNum = hostState.round;
       hostState.roundHistory = hostState.roundHistory.filter(h => h.round !== rNum);
-      const snapshotPlayers = Object.values(hostState.players).map(p => ({
-        id: p.id,
-        name: p.name,
-        avatarId: p.avatarId,
-        word: hostSecrets[p.id] || '',
-        points: hostState.awards[p.id]?.points || 0,
-        isTop3: Boolean(hostState.awards[p.id]?.isTop3),
-        isWinner: Boolean(hostState.awards[p.id]?.isWinner),
-      }));
+      const snapshotPlayers = Object.values(hostState.players).map(p => {
+        const aw = hostState.awards[p.id] || { points: 0, top3Bonus: 0, winBonus: 0, guessBonus: 0, isTop3: false, isWinner: false };
+        return {
+          id: p.id, name: p.name, avatarId: p.avatarId,
+          word: hostSecrets[p.id] || '',
+          points: aw.points, top3Bonus: aw.top3Bonus || 0,
+          winBonus: aw.winBonus || 0, guessBonus: aw.guessBonus || 0,
+          isTop3: Boolean(aw.isTop3), isWinner: Boolean(aw.isWinner),
+        };
+      });
       hostState.roundHistory.push({
-        round: rNum,
-        category: hostState.currentCategory,
-        roundPlayerCount: hostState.roundPlayerCount,
-        scoringMode: hostState.scoringMode,
-        winnerId: hostState.winnerId,
+        round: rNum, category: hostState.currentCategory,
+        roundPlayerCount: hostState.roundPlayerCount, scoringMode: hostState.scoringMode,
+        winnerId: hostState.winnerId, finalGuessResult: hostState.finalGuessResult,
         endedEarly: hostState.endedEarly,
         awards: JSON.parse(JSON.stringify(hostState.awards)),
         players: snapshotPlayers,
@@ -1833,64 +1542,46 @@
       const aliveBefore = Object.values(hostState.players).filter(p => p.alive);
       if (aliveBefore.length <= 1) return;
 
+      pendingElimId = null;
+      if (pendingElimTimer) { clearTimeout(pendingElimTimer); pendingElimTimer = null; }
+
       hostSyncClock();
       hostState.eliminationSeq += 1;
-      hostState.lastElimId = pid;
       t.alive = false;
       t.eliminatedOrder = hostState.eliminationSeq;
 
       const aliveAfter = Object.values(hostState.players).filter(p => p.alive);
 
-      // Lock Top 3 ONLY in >=5 player mode
       if (hostState.scoringMode === 'top3' && hostState.top3Ids.length === 0 && aliveAfter.length <= 3) {
         hostState.top3Ids = aliveAfter.map(p => p.id);
       }
 
-      hostRebuildAwardsFromAliveState();
-
       if (aliveAfter.length === 1) {
+        hostState.paused = true;
+        hostState.winnerId = aliveAfter[0].id;
+        hostState.finalGuessResult = null;
+        hostState.status = 'final_guess';
+        hostRebuildAwardsFromAliveState();
         broadcastState();
-        setTimeout(() => {
-          if (role === 'host' && hostState && hostState.status === 'playing') {
-            hostCommitRoundHistory();
-            hostState.status = 'round_end';
-            broadcastState();
-          }
-        }, 380);
         return;
       }
 
+      hostRebuildAwardsFromAliveState();
       broadcastState();
     }
 
-    function hostRevive(pid) {
-      if (role !== 'host' || !hostState) return;
-      const t = hostState.players[pid];
-      if (!t || t.alive) return;
-
-      if (hostState.status === 'round_end') {
-        hostState.roundHistory = hostState.roundHistory.filter(h => h.round !== hostState.round);
-        hostState.status = 'playing';
-        hostState.endedEarly = false;
-        hostState.timerAnchorAt = Date.now();
-      }
-
-      t.alive = true;
-      t.eliminatedOrder = null;
-      t.peeked = false;
-
-      const aliveAfter = Object.values(hostState.players).filter(p => p.alive);
-      if (hostState.scoringMode === 'top3' && aliveAfter.length > 3) {
-        hostState.top3Ids = [];
-      }
-
+    function hostJudgeFinalGuess(result) {
+      if (role !== 'host' || !hostState || hostState.status !== 'final_guess') return;
+      if (result !== 'correct' && result !== 'wrong') return;
+      hostState.finalGuessResult = result;
       hostRebuildAwardsFromAliveState();
-      Sound.revive();
+      hostCommitRoundHistory();
+      hostState.status = 'round_end';
       broadcastState();
     }
 
     function hostEndRoundEarly() {
-      if (role !== 'host' || !hostState || hostState.status !== 'playing') return;
+      if (role !== 'host' || !hostState || (hostState.status !== 'playing' && hostState.status !== 'final_guess')) return;
       const alive = Object.values(hostState.players).filter(p => p.alive);
       hostState.endedEarly = alive.length > 1;
       if (hostState.scoringMode === 'top3' && hostState.top3Ids.length === 0 && alive.length <= 3) {
@@ -1909,18 +1600,10 @@
       const id = 'bot_' + Math.random().toString(36).slice(2, 7);
       const variant = BOT_VARIANTS[bots.length % BOT_VARIANTS.length];
       hostState.players[id] = {
-        id,
-        name: `บอท #${bots.length + 1}`,
-        avatarId: variant,
-        isBot: true,
-        online: true,
-        lastSeen: Date.now(),
-        score: 0,
-        roundScores: {},
-        alive: true,
-        eliminatedOrder: null,
-        peeked: false,
-        joinedAt: Date.now(),
+        id, name: `บอท #${bots.length + 1}`, avatarId: variant,
+        isBot: true, online: true, lastSeen: Date.now(),
+        score: 0, roundScores: {}, alive: true, eliminatedOrder: null,
+        peeked: false, joinedAt: Date.now(),
       };
       Sound.pop();
       broadcastState();
@@ -1936,19 +1619,16 @@
       hostState.usedWords = [];
       hostState.top3Ids = [];
       hostState.winnerId = null;
+      hostState.finalGuessResult = null;
       hostState.endedEarly = false;
       hostState.awards = {};
       hostState.roundHistory = [];
-      Object.values(hostState.players).forEach(p => {
-        p.alive = true;
-        p.eliminatedOrder = null;
-        p.peeked = false;
-      });
+      Object.values(hostState.players).forEach(p => { p.alive = true; p.eliminatedOrder = null; p.peeked = false; });
       broadcastState();
     }
 
     /* =========================================================================
-       10. SOUND REACTIONS
+       9. SOUND REACTIONS
        ========================================================================= */
     function triggerSFX(view) {
       if (prevStatus !== null) {
@@ -1963,7 +1643,16 @@
         if (view.status === 'playing' && view.eliminationSeq > prevElimSeq) {
           Sound.ko();
         }
-        if ((view.status === 'round_end' && prevStatus === 'playing') || (view.status === 'game_over' && prevStatus !== 'game_over')) {
+        if (view.status === 'final_guess' && prevStatus !== 'final_guess') {
+          Sound.ko();
+          setTimeout(() => Sound.spotlight(), 180);
+        }
+        if (view.status === 'round_end' && (prevStatus === 'playing' || prevStatus === 'final_guess')) {
+          if (view.finalGuessResult === 'correct') Sound.correctBonus();
+          else Sound.win();
+          launchConfetti();
+        }
+        if (view.status === 'game_over' && prevStatus !== 'game_over') {
           Sound.win();
           launchConfetti();
         }
@@ -1975,7 +1664,7 @@
     }
 
     /* =========================================================================
-       11. UI RENDERING
+       10. UI RENDERING
        ========================================================================= */
     function currentView() {
       return role === 'host' && hostState ? buildPersonalizedState(myPlayerId).state : guestView;
@@ -1987,10 +1676,10 @@
         stopClock();
         showScreen('screenLobby');
         renderLobby(view);
-      } else if (view.status === 'playing') {
+      } else if (view.status === 'playing' || view.status === 'final_guess') {
         showScreen('screenGame');
         renderGame(view);
-        startClock(view.remainingMs, view.paused, view.round);
+        startClock(view.remainingMs, view.paused || view.status === 'final_guess', view.round);
       } else if (view.status === 'round_end') {
         stopClock();
         showScreen('screenRoundEnd');
@@ -2012,14 +1701,13 @@
       $('lobbyRoleBadge').textContent = isH ? 'คุณเป็น Host' : 'ผู้เล่น';
       $('btnAddBot').classList.toggle('hidden-view', !isH);
 
-      // Dynamic Live Scoring Mode Banner
       const banner = $('lobbyScoringBanner');
       if (liveMode === 'top3') {
         banner.className = 'comic-card-sm px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold bg-[#d9ffec] text-ink';
-        banner.innerHTML = `<span>โหมด 5+ คน (${players.length} คน): Top 3 คนละ +1 • ผู้ชนะเพิ่ม +2 (รวม +3)</span><span class="rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-xs">TOP 3 MODE</span>`;
+        banner.innerHTML = `<span>โหมด 5+ คน (${players.length} คน): Top 3 คนละ +1 • ผู้ชนะเพิ่ม +2 (ทายถูก +1)</span><span class="rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-xs">TOP 3 MODE</span>`;
       } else {
         banner.className = 'comic-card-sm px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold bg-[#fff1c2] text-ink';
-        banner.innerHTML = `<span>โหมดปกติ (&lt; 5 คน • ตอนนี้ ${players.length} คน): ผู้ชนะ +2 คะแนน</span><span class="rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-xs">NORMAL +2</span>`;
+        banner.innerHTML = `<span>โหมดปกติ (&lt; 5 คน • ตอนนี้ ${players.length} คน): ผู้ชนะ +2 (ทายถูก +1)</span><span class="rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-xs">NORMAL +2</span>`;
       }
 
       $('lobbyPlayersGrid').innerHTML = players.map(p => {
@@ -2028,9 +1716,7 @@
         return `
           <div class="relative comic-card-sm p-3 flex flex-col items-center text-center gap-1.5 bg-white">
             ${isH && !isMe ? `<button type="button" data-kick="${p.id}" class="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-ink bg-rose-100 text-ink hover:bg-berry hover:text-white">${ICONS.xMark('w-3 h-3')}</button>` : ''}
-            <div class="h-16 w-16 sm:h-20 sm:w-20 ${isMe ? 'avatar-bob' : ''}">
-              ${renderAvatarSVG(p.avatarId, { winner: false })}
-            </div>
+            <div class="h-16 w-16 sm:h-20 sm:w-20 ${isMe ? 'avatar-bob' : ''}">${renderAvatarSVG(p.avatarId)}</div>
             <div class="font-display text-sm font-extrabold text-ink truncate max-w-full">${esc(p.name)} ${isMe ? '<span class="text-berry text-xs">(คุณ)</span>' : ''}</div>
             <div class="flex flex-wrap items-center justify-center gap-1 text-[10px] font-extrabold">
               ${pIsHost ? `<span class="inline-flex items-center gap-0.5 rounded-full border border-ink bg-sun px-2 py-0.5">${ICONS.crown('w-3 h-3')} Host</span>` : ''}
@@ -2079,10 +1765,7 @@
             if (cb.checked) {
               if (!hostState.selectedCategories.includes(cat)) hostState.selectedCategories.push(cat);
             } else {
-              if (hostState.selectedCategories.length <= 1) {
-                cb.checked = true;
-                return toast('ต้องเลือกอย่างน้อย 1 หมวด', 'warn');
-              }
+              if (hostState.selectedCategories.length <= 1) { cb.checked = true; return toast('ต้องเลือกอย่างน้อย 1 หมวด', 'warn'); }
               hostState.selectedCategories = hostState.selectedCategories.filter(x => x !== cat);
             }
             broadcastState();
@@ -2097,22 +1780,42 @@
 
     function renderGame(view) {
       const isH = role === 'host';
+      const isFinalGuess = view.status === 'final_guess';
       const players = Object.values(view.players);
       const aliveCount = players.filter(p => p.alive).length;
+      const survivor = isFinalGuess ? players.find(p => p.alive) : null;
 
       $('gameRoundPill').textContent = `รอบที่ ${view.round} / ${view.totalRounds}`;
       $('gameModePill').textContent = view.scoringMode === 'top3'
-        ? 'โหมด 5+ คน: Top 3 +1 • ชนะ +2 (รวม +3)'
-        : 'โหมดปกติ (< 5 คน): ผู้ชนะ +2 คะแนน';
+        ? 'โหมด 5+ คน: Top 3 +1 • ชนะ +2 • ทายถูก +1'
+        : 'โหมดปกติ (< 5 คน): ชนะ +2 • ทายถูก +1';
       $('gameModePill').className = `rounded-xl border-2 border-ink px-2.5 py-1 text-[11px] sm:text-xs font-extrabold ${
         view.scoringMode === 'top3' ? 'bg-[#d9ffec] text-ink' : 'bg-[#fff1c2] text-ink'
       }`;
 
       $('gameCategoryText').textContent = view.showCategory ? `หมวด: ${view.currentCategory}` : 'หมวด: ความลับ';
       $('gameAliveText').textContent = `รอดชีวิต: ${aliveCount} / ${players.length}`;
-      $('hostControlsRow').classList.toggle('hidden-view', !isH);
+      $('hostControlsRow').classList.toggle('hidden-view', !isH || isFinalGuess);
       $('btnPauseGame').textContent = view.paused ? 'เล่นต่อ' : 'พักเวลา';
-      $('top3LockAlert').classList.toggle('hidden-view', !(view.scoringMode === 'top3' && view.top3Ids.length > 0));
+      $('top3LockAlert').classList.toggle('hidden-view', !(view.scoringMode === 'top3' && view.top3Ids.length > 0 && !isFinalGuess));
+
+      const fgCard = $('finalGuessCard');
+      fgCard.classList.toggle('hidden-view', !(isFinalGuess && survivor));
+      if (isFinalGuess && survivor) {
+        const isTop3Mode = view.scoringMode === 'top3';
+        $('finalGuessAvatar').innerHTML = renderAvatarSVG(survivor.avatarId, { winner: false });
+        $('finalGuessName').textContent = survivor.id === myPlayerId
+          ? `${survivor.name} (คุณคือคนสุดท้าย!)`
+          : `${survivor.name} เหลือเป็นคนสุดท้าย!`;
+        $('finalGuessSub').textContent = isTop3Mode
+          ? 'โหมด 5+ คน (ได้ Top 3 +1 แล้ว) — Host ตัดสินคำทายสุดท้าย:'
+          : 'โหมดปกติ (< 5 คน) — Host ตัดสินคำทายสุดท้าย:';
+
+        $('finalGuessHostBtns').classList.toggle('hidden-view', !isH);
+        $('finalGuessGuestWait').classList.toggle('hidden-view', isH);
+        $('judgeWrongSub').textContent = isTop3Mode ? 'ได้ +2 คะแนน (รวม +1 Top 3 = +3)' : 'ได้ +2 คะแนน';
+        $('judgeCorrectSub').textContent = isTop3Mode ? 'ได้ +3 คะแนน (+2 ชนะ +1 ทายถูก • รวม Top 3 = +4)' : 'ได้ +3 คะแนน (+2 ชนะ +1 ทายถูก)';
+      }
 
       const ordered = players.slice().sort((a, b) => {
         if (a.id === myPlayerId) return -1;
@@ -2146,11 +1849,13 @@
           wordArea = `<div class="word-display">${esc(p.word || '—')}</div>`;
         }
 
+        // Host 2-tap eliminate button (NO revive/undo!)
         let hostBtn = '';
-        if (isH) {
-          hostBtn = p.alive
-            ? `<button type="button" data-elim="${p.id}" class="btn-pop btn-berry w-full rounded-xl py-2 font-display text-xs sm:text-sm font-extrabold">${isMe ? 'คัดออกตัวเอง' : 'คัดออก'}</button>`
-            : `<button type="button" data-revive="${p.id}" class="btn-pop btn-mint w-full rounded-xl py-2 font-display text-xs sm:text-sm font-extrabold">${isMe ? 'ชุบชีวิตตัวเอง' : 'ชุบชีวิต'}</button>`;
+        if (isH && !isFinalGuess && p.alive) {
+          const isPending = pendingElimId === p.id;
+          hostBtn = isPending
+            ? `<button type="button" data-elim="${p.id}" class="btn-pop btn-confirm-pulse w-full rounded-xl py-2 font-display text-xs sm:text-sm font-black">ยืนยันคัดออก?</button>`
+            : `<button type="button" data-elim="${p.id}" class="btn-pop btn-berry w-full rounded-xl py-2 font-display text-xs sm:text-sm font-extrabold">${isMe ? 'คัดออกตัวเอง' : 'คัดออก'}</button>`;
         }
 
         return `
@@ -2164,16 +1869,12 @@
                   ${inTop3 ? `<span class="rounded-full border border-ink bg-mint px-1.5 py-0.5">Top3 +1</span>` : ''}
                 </div>
               </div>
-              <div class="h-16 w-16 sm:h-20 sm:w-20 ${p.alive && isMe ? 'avatar-bob' : ''}">
-                ${renderAvatarSVG(p.avatarId, { eliminated: !p.alive })}
-              </div>
+              <div class="h-16 w-16 sm:h-20 sm:w-20 ${p.alive && isMe ? 'avatar-bob' : ''}">${renderAvatarSVG(p.avatarId, { eliminated: !p.alive })}</div>
               <div class="font-display text-sm sm:text-base font-black text-ink truncate max-w-full">
                 ${esc(p.name)}${isMe ? ' <span class="text-berry text-xs">(คุณ)</span>' : ''}
               </div>
             </div>
-
             <div class="word-box">${wordArea}</div>
-
             ${hostBtn ? `<div class="p-2 bg-[#fff9ec]">${hostBtn}</div>` : ''}
           </div>
         `;
@@ -2184,8 +1885,21 @@
         if (role === 'host' && hostState) { hostState.players[myPlayerId].peeked = true; broadcastState(); }
         else guestSend({ type: 'PEEK', playerId: myPlayerId });
       }));
-      document.querySelectorAll('[data-elim]').forEach(btn => btn.addEventListener('click', () => hostEliminate(btn.dataset.elim)));
-      document.querySelectorAll('[data-revive]').forEach(btn => btn.addEventListener('click', () => hostRevive(btn.dataset.revive)));
+      document.querySelectorAll('[data-elim]').forEach(btn => btn.addEventListener('click', () => {
+        const pid = btn.dataset.elim;
+        if (pendingElimId !== pid) {
+          pendingElimId = pid;
+          if (pendingElimTimer) clearTimeout(pendingElimTimer);
+          pendingElimTimer = setTimeout(() => {
+            pendingElimId = null;
+            const v = currentView();
+            if (v && v.status === 'playing') renderGame(v);
+          }, 3500);
+          renderGame(view);
+          return;
+        }
+        hostEliminate(pid);
+      }));
     }
 
     let localEndMs = 0;
@@ -2200,12 +1914,10 @@
       tickClock();
       clockTimer = setInterval(tickClock, 250);
     }
-
     function stopClock() {
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
       $('timesUpAlert').classList.add('hidden-view');
     }
-
     function tickClock() {
       const el = $('gameTimerText');
       const rem = localPaused ? Math.max(0, currentView()?.remainingMs || 0) : Math.max(0, localEndMs - Date.now());
@@ -2224,10 +1936,7 @@
       $('timesUpAlert').classList.add('hidden-view');
       el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       el.classList.toggle('timer-urgent', sec <= 10 && !localPaused);
-      if (!localPaused && sec <= 10 && sec > 0 && sec !== lastTickSec) {
-        lastTickSec = sec;
-        Sound.tick();
-      }
+      if (!localPaused && sec <= 10 && sec > 0 && sec !== lastTickSec) { lastTickSec = sec; Sound.tick(); }
     }
 
     function renderRoundEnd(view) {
@@ -2237,30 +1946,43 @@
       $('sumWinnerAvatarWrap').innerHTML = winner
         ? `<div class="h-24 w-24 sm:h-28 sm:w-28">${renderAvatarSVG(winner.avatarId, { winner: true })}</div>`
         : '';
-      $('sumTitle').textContent = winner
-        ? `${winner.name} ชนะรอบที่ ${view.round}!`
-        : `จบรอบที่ ${view.round} (จบก่อนเวลา)`;
+      $('sumTitle').textContent = winner ? `${winner.name} ชนะรอบที่ ${view.round}!` : `จบรอบที่ ${view.round} (จบก่อนเวลา)`;
       $('sumSubtitle').textContent = `หมวด: ${view.currentCategory}`;
 
       const badge = $('sumModeBadge');
       if (view.scoringMode === 'top3') {
         badge.className = 'inline-flex rounded-full border-2 border-ink bg-[#d9ffec] px-3 py-0.5 text-xs font-extrabold text-ink';
-        badge.textContent = `โหมด 5+ คน (${view.roundPlayerCount} คน): Top 3 +1 • ผู้ชนะ +2 (รวม +3)`;
+        badge.textContent = view.finalGuessResult === 'correct'
+          ? `โหมด 5+ คน • ผู้ชนะทายคำถูก (+1 Top3 +2 ชนะ +1 ทายถูก = +4)`
+          : `โหมด 5+ คน • ผู้ชนะทายคำผิด (+1 Top3 +2 ชนะ = +3)`;
       } else {
         badge.className = 'inline-flex rounded-full border-2 border-ink bg-[#fff1c2] px-3 py-0.5 text-xs font-extrabold text-ink';
-        badge.textContent = `โหมดปกติ (${view.roundPlayerCount} คน): ผู้ชนะ +2 คะแนน`;
+        badge.textContent = view.finalGuessResult === 'correct'
+          ? `โหมดปกติ (< 5 คน) • ผู้ชนะทายคำถูก (+2 ชนะ +1 ทายถูก = +3)`
+          : `โหมดปกติ (< 5 คน) • ผู้ชนะทายคำผิด (+2 ชนะ)`;
       }
 
       const ranked = Object.values(view.players).sort((a, b) => b.score - a.score);
       $('sumPlayersList').innerHTML = ranked.map(p => {
-        const aw = view.awards[p.id] || { points: 0, isTop3: false, isWinner: false };
-        const pill = aw.points >= 3
-          ? `<span class="rounded-full border-2 border-ink bg-mint px-2.5 py-0.5 text-xs font-black">+3 (Top3 + ชนะ)</span>`
-          : aw.points === 2
-          ? `<span class="rounded-full border-2 border-ink bg-sun px-2.5 py-0.5 text-xs font-black">+2 (ผู้ชนะ)</span>`
-          : aw.points === 1
-          ? `<span class="rounded-full border-2 border-ink bg-[#d9ffec] px-2.5 py-0.5 text-xs font-black">+1 (Top3)</span>`
-          : `<span class="rounded-full border border-ink/25 bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-500">+0</span>`;
+        const aw = view.awards[p.id] || { points: 0, isTop3: false, isWinner: false, guessBonus: 0 };
+        let pillLabel = '+0';
+        let pillCls = 'border border-ink/25 bg-slate-100 text-slate-500';
+        if (aw.isWinner && aw.isTop3 && aw.guessBonus > 0) {
+          pillLabel = '+4 (Top3 + ชนะ + ทายถูก)';
+          pillCls = 'border-2 border-ink bg-mint text-ink';
+        } else if (aw.isWinner && aw.isTop3) {
+          pillLabel = '+3 (Top3 + ชนะ • ทายผิด)';
+          pillCls = 'border-2 border-ink bg-sun text-ink';
+        } else if (aw.isWinner && aw.guessBonus > 0) {
+          pillLabel = '+3 (ชนะ + ทายถูก)';
+          pillCls = 'border-2 border-ink bg-mint text-ink';
+        } else if (aw.isWinner) {
+          pillLabel = '+2 (ชนะ • ทายผิด)';
+          pillCls = 'border-2 border-ink bg-sun text-ink';
+        } else if (aw.isTop3) {
+          pillLabel = '+1 (Top3)';
+          pillCls = 'border-2 border-ink bg-[#d9ffec] text-ink';
+        }
 
         return `
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-ink/15 bg-white px-3 py-2">
@@ -2272,14 +1994,13 @@
               </div>
             </div>
             <div class="flex items-center gap-2 ml-auto">
-              ${pill}
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-black ${pillCls}">${pillLabel}</span>
               <span class="font-display text-base font-black text-ink min-w-[28px] text-right">${p.score}</span>
             </div>
           </div>
         `;
       }).join('');
 
-      $('btnUndoLastElim').classList.toggle('hidden-view', !(isH && hostState?.lastElimId));
       $('btnNextRound').classList.toggle('hidden-view', !isH);
       $('guestSumWait').classList.toggle('hidden-view', isH);
       if (isH) {
@@ -2296,9 +2017,7 @@
       const champs = ranked.filter(p => p.score === topScore);
 
       $('finalChampAvatar').innerHTML = `<div class="h-28 w-28 sm:h-32 sm:w-32">${renderAvatarSVG(champs[0]?.avatarId || 'neko', { winner: true })}</div>`;
-      $('finalChampName').textContent = champs.length > 1
-        ? `เสมอกัน! ${champs.map(c => c.name).join(' & ')}`
-        : (champs[0]?.name || '');
+      $('finalChampName').textContent = champs.length > 1 ? `เสมอกัน! ${champs.map(c => c.name).join(' & ')}` : (champs[0]?.name || '');
       $('finalChampScore').textContent = `คะแนนรวมสูงสุด ${topScore} แต้ม`;
 
       const order = [ranked[1], ranked[0], ranked[2]];
@@ -2322,10 +2041,7 @@
       $('finalTableBody').innerHTML = ranked.map(p => `
         <tr>
           <td class="py-2 pr-2 font-bold text-ink whitespace-nowrap">
-            <div class="inline-flex items-center gap-2">
-              <div class="h-8 w-8 shrink-0">${renderAvatarSVG(p.avatarId)}</div>
-              <span>${esc(p.name)}</span>
-            </div>
+            <div class="inline-flex items-center gap-2"><div class="h-8 w-8 shrink-0">${renderAvatarSVG(p.avatarId)}</div><span>${esc(p.name)}</span></div>
           </td>
           ${[1, 2, 3, 4, 5].map(r => {
             const v = p.roundScores[r];
@@ -2339,7 +2055,7 @@
     }
 
     /* =========================================================================
-       12. AVATAR PICKER, CUSTOM CATS & EVENTS
+       11. AVATAR PICKER, CUSTOM CATS & EVENTS
        ========================================================================= */
     function renderAvatarPickers() {
       $('liveAvatarPreview').innerHTML = renderAvatarSVG(myAvatarId);
@@ -2374,11 +2090,7 @@
 
     function validateProfile() {
       const n = $('inputName').value.trim();
-      if (!n) {
-        showError('กรุณาใส่ชื่อเล่นของคุณก่อนครับ');
-        $('inputName').focus();
-        return false;
-      }
+      if (!n) { showError('กรุณาใส่ชื่อเล่นของคุณก่อนครับ'); $('inputName').focus(); return false; }
       myName = n;
       localStorage.setItem('taboo_p2p_name', myName);
       localStorage.setItem('taboo_p2p_avatar_id', myAvatarId);
@@ -2411,7 +2123,7 @@
       });
     }
 
-    // Hydrate static SVG UI icons
+    // Hydrate static icons
     $('heroIconBolt').innerHTML = ICONS.bolt();
     $('heroMascot').innerHTML = renderAvatarSVG('ghost', { winner: true });
     $('icoCreateCrown').innerHTML = ICONS.crown('w-5 h-5');
@@ -2421,7 +2133,6 @@
     $('lobbyTimerLabel').innerHTML = `${ICONS.clock()} จับเวลาต่อรอบ (1–30 นาที)`;
     $('icoGameClock').innerHTML = ICONS.clock('w-5 h-5');
     $('btnOpenScores').innerHTML = `${ICONS.trophy('w-4 h-4')} คะแนน`;
-    $('btnUndoLastElim').innerHTML = `${ICONS.undo()} ชุบชีวิตคนล่าสุด (Undo)`;
     $('btnMute').innerHTML = Sound.muted ? ICONS.soundOff() : ICONS.soundOn();
 
     $('inputName').value = myName;
@@ -2529,9 +2240,10 @@
       hostEndRoundEarly();
     });
 
-    $('btnUndoLastElim').addEventListener('click', () => {
-      if (role === 'host' && hostState?.lastElimId) hostRevive(hostState.lastElimId);
-    });
+    // Final Guess Host Judgment
+    $('btnJudgeWrong').addEventListener('click', () => hostJudgeFinalGuess('wrong'));
+    $('btnJudgeCorrect').addEventListener('click', () => hostJudgeFinalGuess('correct'));
+
     $('btnNextRound').addEventListener('click', () => {
       if (role !== 'host' || !hostState) return;
       if (hostState.round < hostState.totalRounds) hostStartRound();
